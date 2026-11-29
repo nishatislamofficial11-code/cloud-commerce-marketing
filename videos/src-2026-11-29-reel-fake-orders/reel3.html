@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="reelbase.css">
+<style>
+.lbl{position:absolute;padding:8px 18px;border-radius:12px;background:var(--red);color:#fff;font:700 28px HS,sans-serif;opacity:0}
+.big{position:absolute;left:0;right:0;text-align:center;color:var(--red)}
+.qb{position:absolute;display:flex;align-items:center;gap:20px;padding:22px 30px;border-radius:30px;background:#fff;box-shadow:0 16px 36px #1b1f6e22;font:800 40px PP,NB,sans-serif;color:var(--ink)}
+.qb .sq{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;color:#fff;flex:none}
+.qb .sq svg{width:48px;height:48px}
+.hist{position:absolute;left:120px;width:840px;padding:34px 40px;border-radius:40px;background:#fff;box-shadow:0 26px 60px #1b1f6e2a}
+.hist b{display:block;font:800 44px PP,NB,sans-serif;color:var(--ink)}
+.hist .row{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font:700 36px HS,sans-serif;color:var(--muted)}
+.hist .row em{font-style:normal;padding:10px 20px;border-radius:14px;font:800 34px PP,sans-serif}
+.blk{position:absolute;left:190px;width:700px;height:260px;border-radius:50px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 30px 70px #e5484d66}
+.blk .ic{width:110px;height:110px}
+.blk b{font:800 64px NB,PP,sans-serif}
+.ord{position:absolute;left:120px;width:840px;display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:28px;background:#fff;box-shadow:0 18px 40px #1b1f6e1f}
+.ord .sq{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;color:#fff;flex:none}
+.ord .sq svg{width:46px;height:46px}
+.ord b{display:block;font:800 38px PP,NB,sans-serif}.ord span{font:600 28px HS,sans-serif;color:var(--muted)}
+.ord em{margin-left:auto;font-style:normal;padding:10px 18px;border-radius:14px;font:700 26px HS,sans-serif}
+</style></head><body>
+<div id="bg"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div></div>
+<div id="gray"></div><div id="endbg"></div>
+<div id="brand"><img src="logo-mark.svg"><span><b>cloud</b>commerce</span></div>
+
+<!-- S1 0-4.6 -->
+<div class="scene" id="s1">
+  <div class="cap" id="s1a" style="top:300px;font-size:80px">অর্ডার এলো, প্যাক করলেন, কুরিয়ারে পাঠালেন…</div>
+  <div class="cap sm" id="s1b" style="top:720px;opacity:0">আর পার্সেল <span class="mark r"><i></i><b>ফেরত এলো</b></span></div>
+  <div class="abs" id="s1p" style="left:340px;top:900px;width:400px;height:400px;border-radius:90px;background:#fff;box-shadow:0 30px 70px #1b1f6e2a;display:grid;place-items:center;color:var(--red)" data-ic="package-x"></div>
+  <div class="abs" id="s1x" style="left:720px;top:840px;width:150px;height:150px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;opacity:0;padding:34px" data-ic="x"></div>
+</div>
+
+<!-- S2 4.6-9.5 -->
+<div class="scene" id="s2">
+  <div class="cap sm" id="s2a" style="top:330px">ডেলিভারি চার্জ গেল, সময় গেল,<br><span class="mark r"><i></i><b>পণ্যও আটকে থাকলো</b></span></div>
+  <div class="qb" id="m1" style="left:90px;top:800px;color:var(--red)"><div class="sq" style="background:var(--red)" data-ic="wallet"></div>ডেলিভারি চার্জ</div>
+  <div class="qb" id="m2" style="left:560px;top:960px"><div class="sq" style="background:#f59e0b" data-ic="clock"></div>সময়</div>
+  <div class="qb" id="m3" style="left:150px;top:1120px"><div class="sq" style="background:var(--indigo)" data-ic="package"></div>পণ্য</div>
+  <div class="cap" id="s2b" style="top:1400px;opacity:0;color:var(--red)">ফেক অর্ডার মানেই <span class="mark r"><i></i><b>লস</b></span></div>
+</div>
+
+<!-- S3 9.5-11.3 -->
+<div class="scene" id="s3">
+  <img class="abs" id="s3logo" src="logo-mark.svg" style="left:390px;top:620px;width:300px;height:300px;border-radius:70px;box-shadow:0 30px 70px #3a3fd466">
+  <div class="cap" id="s3a" style="top:1000px;font-size:82px"><b style="color:var(--indigo)">Cloud Commerce</b> আছে আপনার পাশে</div>
+</div>
+
+<!-- S4 11.36-15.3 -->
+<div class="scene" id="s4">
+  <div class="cap sm" id="s4a" style="top:260px">অর্ডার আসতেই দেখে নিন,<br><span class="mark"><i></i><b>এই কাস্টমার কেমন?</b></span></div>
+  <div class="hist" id="h1" style="top:640px"><b>কাস্টমার: রাফি · মিরপুর</b>
+    <div class="row"><span>আগে পার্সেল নিয়েছে</span><em style="background:#dcfce7;color:#15803d">৫ বার</em></div>
+    <div class="row"><span>ফেরত দিয়েছে</span><em style="background:#fee2e2;color:var(--red)">৪ বার</em></div>
+  </div>
+  <div class="cap sm" id="s4b" style="top:1200px;opacity:0;color:var(--red)">ফেরতের ইতিহাস <span class="mark r"><i></i><b>আগেই দেখা যায়</b></span></div>
+</div>
+
+<!-- S5 15.35-19.5 -->
+<div class="scene" id="s5">
+  <div class="cap sm" id="s5a" style="top:330px">বারবার ঝামেলা করা নম্বর?</div>
+  <div class="blk" id="s5b" style="top:680px"><span class="ic" data-ic="ban"></span><b>ব্ল্যাকলিস্টে দিন</b></div>
+  <div class="cap sm" id="s5c" style="top:1100px;opacity:0">পরে আর আপনার দোকানে<br><span class="mark o"><i></i><b>অর্ডার করতে পারবে না</b></span></div>
+</div>
+
+<!-- S6 19.5-25.9 -->
+<div class="scene" id="s6">
+  <div class="cap sm" id="s6a" style="top:240px">চাইলে অগ্রিম নিন,<br><span class="mark"><i></i><b>AI চ্যাটেই</b></span></div>
+  <div class="ord" id="o1" style="top:620px"><div class="sq" style="background:var(--indigo)" data-ic="bot"></div><div><b>AI পেমেন্ট লিংক পাঠালো</b><span>৳১৩০ অগ্রিম, কাস্টমার নিরাপদ পেজে দিলো</span></div></div>
+  <div class="ord" id="o2" style="top:880px"><div class="sq" style="background:var(--green)" data-ic="check"></div><div><b>পেয়েছি, অর্ডার কনফার্ম</b><span>নিজে থেকেই ড্যাশবোর্ডে উঠলো</span></div><em style="background:#dcfce7;color:#15803d">✅</em></div>
+  <div class="cap sm" id="s6b" style="top:1200px;opacity:0">স্ক্রিনশট দেখতে হবে না</div>
+</div>
+
+<!-- S7 26.3-30.6 -->
+<div class="scene" id="s7">
+  <div class="cap sm" id="s7a" style="top:260px">কেউ অর্ডার অর্ধেক করে চলে গেলেও</div>
+  <div class="ord" id="o3" style="top:520px"><div class="sq" style="background:#f59e0b" data-ic="phone-call"></div><div><b>অসম্পূর্ণ অর্ডার</b><span>নাম আর নম্বর থেকে গেছে</span></div></div>
+  <div class="ord" id="o4" style="top:780px"><div class="sq" style="background:var(--indigo)" data-ic="user-x"></div><div><b>এক ফোনেই ফিরিয়ে আনুন</b><span>অর্ডার আবার চালু করুন</span></div></div>
+  <div class="cap sm" id="s7b" style="top:1100px;opacity:0">অর্ডারের সাথে <span class="mark o"><i></i><b>ফোন বাটন</b></span></div>
+</div>
+
+<!-- S8 30.6-39.3 -->
+<div class="scene" id="s8">
+  <div class="cap" id="s8a" style="top:380px;font-size:90px">কম ফেরত,</div>
+  <div class="cap" id="s8b" style="top:520px;font-size:90px">কম লস,</div>
+  <div class="cap" id="s8c" style="top:660px;font-size:90px"><span class="mark o"><i></i><b>বেশি লাভ</b></span></div>
+  <div class="abs" id="s8rib" style="left:340px;top:960px;padding:18px 44px;border-radius:999px;background:#ffe7d6;color:#c2510f;font:800 48px NB,sans-serif">🎁 ৩০ দিন ফ্রি</div>
+  <div class="abs" id="s8btn" style="left:140px;top:1120px;width:800px;height:180px;border-radius:50px;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;gap:26px;font:800 74px NB,sans-serif;box-shadow:0 30px 70px #ff8a3d66">আজই ইনবক্স করুন <span style="width:76px;height:76px" data-ic="send"></span></div>
+</div>
+
+<!-- S9 39.3-END -->
+<div class="scene" id="s9">
+  <div class="abs" id="s9ring" style="left:365px;top:420px;width:350px;height:350px;border-radius:50%;border:5px solid #ffffff55"></div>
+  <img class="abs" id="s9logo" src="logo-mark.svg" style="left:430px;top:485px;width:220px;height:220px;border-radius:56px;box-shadow:0 30px 80px #0006">
+  <div class="abs center" id="s9name" style="top:780px;font:800 110px PP,sans-serif;color:#fff;letter-spacing:-.02em"><span>cloud</span><span style="font-weight:500">commerce</span></div>
+  <div class="abs center D" id="s9t1" style="top:990px;font-size:84px;color:#fff">আপনার ব্যবসা,</div>
+  <div class="abs center D" id="s9t2" style="top:1110px;font-size:92px;color:var(--orange)">আমাদের প্রযুক্তি</div>
+</div>
+
+<script src="icons3.js"></script>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="reel3.js"></script>
+</body></html>
