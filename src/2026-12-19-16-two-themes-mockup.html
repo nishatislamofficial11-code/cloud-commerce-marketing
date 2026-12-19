@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:500;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1080px;overflow:hidden;color:#1b1f6e;font-family:Hind,Inter,system-ui,sans-serif;
+ background:radial-gradient(560px 460px at 0% 0%,#3a3fd422,transparent 70%),radial-gradient(600px 500px at 100% 100%,#ff8a3d26,transparent 70%),#f6f5ff}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;font:400 30px Inter,system-ui,sans-serif}.brand b{font-weight:700}
+.brand img{width:54px;height:54px;border-radius:14px}
+.pill{font:700 22px Hind,Inter,sans-serif;background:#1b1f6e;color:#fff;padding:8px 20px;border-radius:999px}
+h1{position:absolute;left:64px;right:64px;top:140px;font:900 58px/1.2 NotoB,Hind,Inter,sans-serif}
+h1 span{color:#e8590c}
+.sub{position:absolute;left:64px;right:64px;top:298px;font:500 29px Hind,Inter,sans-serif;color:#555a8a}
+.cards{position:absolute;left:64px;right:64px;top:372px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{background:#fff;border-radius:28px;box-shadow:0 14px 34px #1b1f6e18;overflow:hidden}
+.win{height:300px;margin:16px 16px 0;border-radius:18px;overflow:hidden;border:2px solid #e3e4f4;position:relative}
+.dots{height:26px;background:#eef0fb;display:flex;gap:6px;align-items:center;padding:0 10px}.dots i{width:9px;height:9px;border-radius:50%;background:#c9cbe8}
+/* classic */
+.c .hd{height:34px;background:#3a3fd4;display:flex;align-items:center;padding:0 10px;gap:8px}.c .hd b{width:50px;height:12px;border-radius:6px;background:#fff}.c .hd s{flex:1;height:14px;border-radius:7px;background:#ffffff55}
+.c .bn{height:62px;margin:8px;border-radius:10px;background:linear-gradient(90deg,#ff8a3d,#ffb47d)}
+.c .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 8px}.c .gr i{height:130px;border-radius:9px;background:#eef0fb;border:1px solid #dfe1f3}
+/* fashion */
+.f .win{background:#fbf6f1}
+.f .hd{height:34px;display:flex;align-items:center;justify-content:center;font:700 15px Georgia,serif;letter-spacing:4px;color:#2b2320;border-bottom:1px solid #eadfd6}
+.f .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;padding:8px}
+.f .hero i{height:118px;border-radius:4px;background:linear-gradient(160deg,#d9b8a3,#b98a73)}
+.f .hero i+i{background:linear-gradient(160deg,#c7cfd8,#8f9cad)}
+.f .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 8px}.f .gr i{height:80px;border-radius:4px;background:#efe4da}
+.info{padding:20px 24px 24px}
+.info h3{font:800 34px Hind,Inter,sans-serif;margin-bottom:6px}
+.c .info h3{color:#3a3fd4}.f .info h3{color:#b3561f}
+.info p{font:600 24px/1.4 Hind,Inter,sans-serif;color:#555a8a}
+.cta{position:absolute;left:64px;right:64px;bottom:50px;height:92px;border-radius:24px;background:#1b1f6e;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 30px}
+.cta b{font:700 25px Hind,Inter,sans-serif}
+.cta span{font:700 27px Hind,Inter,sans-serif;color:#fff;background:#e8590c;padding:13px 28px;border-radius:16px}
+</style></head><body>
+<div class="top"><div class="brand"><img src="assets/logo-mark.svg"><span><b>cloud</b>commerce</span></div><div class="pill">🎨 থিম</div></div>
+<h1>আপনার দোকানের সাথে<br><span>কোন ডিজাইন মানায়?</span></h1>
+<div class="sub">দুটো থিম, যেকোনোটা বেছে নিন।</div>
+<div class="cards">
+ <div class="card c"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="hd"><b></b><s></s></div><div class="bn"></div><div class="gr"><i></i><i></i><i></i><i></i></div></div>
+  <div class="info"><h3>Classic</h3><p>হেডার, মেনু আর প্রোডাক্ট কার্ডের স্টাইল নিজের মতো সাজান</p></div></div>
+ <div class="card f"><div class="win"><div class="dots"><i></i><i></i><i></i></div><div class="hd">YOUR BRAND</div><div class="hero"><i></i><i></i></div><div class="gr"><i></i><i></i><i></i></div></div>
+  <div class="info"><h3>Fashion</h3><p>পোশাক আর লাইফস্টাইল দোকানের জন্য আলাদা ডিজাইন</p></div></div>
+</div>
+<div class="cta"><b>নিজের ব্র্যান্ডের শপ, ৩০ দিন ফ্রি ট্রায়াল</b><span>ইনবক্স করুন</span></div>
+</body></html>
