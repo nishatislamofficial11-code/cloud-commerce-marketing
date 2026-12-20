@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:500;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff2)}
+@font-face{font-family:Hind;font-weight:600;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:NotoB;font-weight:900;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#140b1f;font-family:Hind,Inter,system-ui,sans-serif;color:#fff;position:relative}
+.a{position:absolute}.full{left:0;top:0;width:1080px;height:1920px}
+.ctr{left:0;width:1080px;text-align:center}
+.blob{border-radius:50%;filter:blur(130px)}
+#cam{transform-origin:540px 960px}
+#flash{background:#fff;opacity:0;z-index:40}
+#vig{background:radial-gradient(900px 1500px at 50% 50%,transparent 55%,#000b 100%);z-index:30}
+.g{background:linear-gradient(90deg,#4ade80,#bbf7d0);-webkit-background-clip:text;color:transparent}
+.o{background:linear-gradient(90deg,#fb923c,#fde68a);-webkit-background-clip:text;color:transparent}
+.p{background:linear-gradient(90deg,#f472b6,#fbcfe8);-webkit-background-clip:text;color:transparent}
+.big{font:900 92px/1.25 NotoB,Hind,Inter,sans-serif;white-space:nowrap}
+#hT{top:250px;font:700 62px Hind,Inter;color:#fcd9bd}
+#form{left:130px;top:420px;width:820px;border-radius:56px;background:#fff;color:#1f1630;padding:50px 46px;box-shadow:0 50px 120px #000a}
+#form h3{font:900 50px NotoB,Hind,Inter;margin-bottom:24px}
+.pr{display:flex;gap:22px;align-items:center;background:#f6f3fb;border-radius:28px;padding:16px;margin-bottom:24px}
+.pr img{width:120px;height:120px;border-radius:22px;object-fit:cover}.pr b{display:block;font:700 34px Inter,Hind}.pr span{font:800 40px Inter,Hind;color:#ea580c}
+.fl{font:700 30px Hind,Inter;color:#6b6480;margin:0 0 8px 6px}
+.in{height:92px;border-radius:26px;border:3px solid #ece8f3;display:flex;align-items:center;padding:0 26px;font:600 40px Hind,Inter;margin-bottom:18px;white-space:nowrap}
+.in.on{border-color:#ea580c;box-shadow:0 0 0 6px #ea580c22}
+.car{display:inline-block;width:3px;height:44px;background:#ea580c;margin-left:3px;vertical-align:middle}
+#fbtn{height:110px;border-radius:32px;background:linear-gradient(90deg,#f97316,#ef4444);color:#fff;display:flex;align-items:center;justify-content:center;font:900 46px NotoB,Hind,Inter;margin-top:8px}
+#fx{right:30px;top:30px;width:80px;height:80px;border-radius:50%;background:#f1edf7;color:#6b6480;display:flex;align-items:center;justify-content:center;font:800 44px Inter}
+#gone{top:1560px}
+#dust i{position:absolute;width:26px;height:26px;border-radius:6px;background:#e9e4f2}
+#sadT{top:1600px;font:800 60px/1.35 Hind,Inter;color:#d1cbe0}
+#rv{top:660px}
+#rvS{top:960px;font:700 54px Hind,Inter;color:#fcd9bd}
+/* caption */
+#cap{left:90px;top:120px;width:900px;height:160px;border-radius:48px;background:#ffffff14;border:2px solid #ffffff26;display:flex;align-items:center;gap:26px;padding:0 36px;overflow:hidden}
+#capN{flex:none;width:100px;height:100px;border-radius:30px;background:linear-gradient(135deg,#f97316,#ec4899);display:flex;align-items:center;justify-content:center;font:900 56px NotoB,Inter}
+#capT{font:900 54px/1.2 NotoB,Hind,Inter;white-space:nowrap}
+/* panel */
+#pn{left:60px;top:330px;width:960px;height:1440px;border-radius:64px;background:#fff;color:#1f1630;box-shadow:0 50px 120px #000a;overflow:hidden}
+#pnh{height:150px;display:flex;align-items:center;gap:20px;padding:0 44px;border-bottom:2px solid #f1edf7;font:900 46px NotoB,Hind,Inter}
+#pnh span{margin-left:auto;padding:10px 24px;border-radius:999px;background:#ffedd5;color:#c2410c;font:800 32px Hind,Inter}
+.row{height:190px;display:flex;align-items:center;gap:24px;padding:0 40px;border-bottom:2px solid #f6f3fb;overflow:hidden}
+.row .av{width:100px;height:100px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:900 46px NotoB,Inter;flex:none}
+.row .tx{flex:1}.row b{display:block;font:800 42px Hind,Inter}.row p{font:600 32px Hind,Inter;color:#6b6480}
+.row .rt{text-align:right;font:700 30px Inter,Hind;color:#9a93ad}.row .rt u{display:block;text-decoration:none;font:800 38px Inter,Hind;color:#ea580c;margin-top:6px}
+.chip{display:inline-block;padding:6px 18px;border-radius:999px;font:800 26px Inter,Hind;margin-top:8px}
+#sh{left:0;top:600px;width:960px;height:840px;border-radius:56px 56px 0 0;background:#fff;box-shadow:0 -30px 80px #1f163044;padding:44px}
+#sh h4{font:900 48px NotoB,Hind,Inter}#sh .ad{font:600 34px/1.5 Hind,Inter;color:#4b4560;margin:12px 0 22px}
+.bts{display:flex;gap:18px;margin-bottom:18px}
+.bt{flex:1;height:120px;border-radius:34px;display:flex;align-items:center;justify-content:center;font:900 42px NotoB,Hind,Inter}
+#bCall{background:#dcfce7;color:#166534}#bOrd{background:#ede9fe;color:#5b21b6}
+#bSf{height:126px;border-radius:36px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;font:900 46px NotoB,Hind,Inter;box-shadow:0 18px 40px #16a34a55}
+#call{left:120px;top:520px;width:720px;height:820px;border-radius:60px;background:linear-gradient(170deg,#1e293b,#0f172a);color:#fff;box-shadow:0 40px 100px #000a;text-align:center;padding-top:90px;z-index:4}
+#call .av{width:200px;height:200px;border-radius:50%;margin:0 auto;background:#db2777;display:flex;align-items:center;justify-content:center;font:900 96px NotoB}
+#call b{display:block;font:800 56px Hind,Inter;margin-top:30px}#cSt{font:600 40px Inter,Hind;color:#94a3b8;margin-top:8px}
+#cRing{left:260px;top:90px;width:200px;height:200px;border-radius:50%;border:6px solid #4ade80}
+#cB{left:60px;top:520px;width:600px;padding:26px 30px;border-radius:40px;border-bottom-left-radius:10px;background:#fff;color:#111827;font:700 42px/1.4 Hind,Inter;text-align:left}
+#cEnd{left:300px;top:700px;width:120px;height:120px;border-radius:50%;background:#ef4444;display:flex;align-items:center;justify-content:center;font-size:56px}
+#toast{left:110px;top:1500px;width:860px;padding:30px 36px;border-radius:40px;background:#dcfce7;color:#065f46;border:4px solid #22c55e;font:800 40px/1.4 Hind,Inter;box-shadow:0 30px 70px #16a34a55;z-index:6}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:#ffffff66;border:6px solid #fff;box-shadow:0 8px 30px #0008;z-index:20;opacity:0}
+#rip{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #fff;z-index:20;opacity:0}
+#cf{z-index:25}#cf i{position:absolute;width:20px;height:30px;border-radius:5px}
+/* features */
+#fH{top:280px;font:900 84px/1.3 NotoB,Hind,Inter}
+.fr{left:100px;width:880px;height:180px;border-radius:46px;background:#ffffff10;border:2px solid #ffffff22;display:flex;align-items:center;gap:28px;padding:0 40px;font:800 48px/1.25 Hind,Inter}
+.fr i{font-style:normal;width:104px;height:104px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:58px;flex:none;background:#ffffff14}
+/* finale */
+#fLogo{left:400px;top:470px;width:280px;height:280px;border-radius:70px;box-shadow:0 0 140px #f9731699}
+#fRing{left:540px;top:610px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:5px solid #fb923c}
+#fWord{top:800px;font:400 120px Inter,sans-serif;letter-spacing:-3px}#fWord b{font-weight:800}
+#fTag{top:990px;font:900 74px/1.25 NotoB,Hind,Inter}
+#fTag2{top:1100px;font:900 74px/1.25 NotoB,Hind,Inter}
+#cta{left:140px;top:1300px;width:800px;height:170px;border-radius:44px;background:linear-gradient(90deg,#f97316,#ec4899);display:flex;align-items:center;justify-content:center;font:700 72px Hind,Inter;box-shadow:0 30px 80px #ec489966;overflow:hidden}
+#ctas{left:-300px;top:0;width:200px;height:170px;background:linear-gradient(100deg,transparent,#ffffff88,transparent)}
+#fSub{top:1520px;font:600 44px Hind,Inter;color:#fcd9bd}
+</style></head><body>
+<div id="bgw" class="a full">
+ <div id="bA" class="a blob" style="width:1000px;height:1000px;left:-250px;top:150px;background:#f97316"></div>
+ <div id="bB" class="a blob" style="width:1000px;height:1000px;left:350px;top:950px;background:#db2777"></div>
+ <div id="bC" class="a blob" style="width:900px;height:900px;left:150px;top:-300px;background:#7c3aed"></div>
+</div>
+<div id="cam" class="a full">
+ <div id="sH" class="a full">
+  <div id="hT" class="a ctr">কাস্টমার অর্ডার করছে…</div>
+  <div id="form" class="a">
+   <div id="fx" class="a">✕</div>
+   <h3>অর্ডার করতে তথ্য দিন</h3>
+   <div class="pr"><img src="img/phb/araf.jpg"><div><b>ARAF mini DC UPS</b><span>৳১,৭৭০</span></div></div>
+   <div class="fl">আপনার নাম</div><div id="i0" class="in"></div>
+   <div class="fl">মোবাইল নাম্বার</div><div id="i1" class="in"></div>
+   <div class="fl">পূর্ণ ঠিকানা</div><div id="i2" class="in"></div>
+   <div id="fbtn">✓ অর্ডার কনফার্ম করুন</div>
+  </div>
+  <div id="dust" class="a full"></div>
+  <div id="gone" class="a ctr big">…তারপর <span class="p">চলে গেল</span> 😢</div>
+  <div id="sadT" class="a ctr">সাধারণ দোকানে এই অর্ডার<br>চিরতরে হারিয়ে যায় 💔</div>
+ </div>
+ <div id="sR" class="a full" style="opacity:0">
+  <div id="rv" class="a ctr big">Cloud Commerce-এ<br><span class="g">হারায় না!</span> ✋</div>
+  <div id="rvS" class="a ctr">তথ্য সেভ থাকে ইনকমপ্লিট অর্ডারে 📝</div>
+ </div>
+ <div id="cap" class="a" data-d="flex" style="opacity:0"><div id="capN"></div><div id="capT"></div></div>
+ <div id="pn" class="a" style="opacity:0">
+  <div id="pnh">🧾 ইনকমপ্লিট অর্ডার<span>৩টি</span></div>
+  <div id="r0" class="row"><div class="av" style="background:#db2777">ন</div><div class="tx"><b>নুসরাত জাহান</b><p>01918-XXXXXX · ARAF UPS</p><span id="stc" class="chip" style="background:#ffedd5;color:#c2410c">ইনকমপ্লিট</span></div><div class="rt">২ মিনিট আগে<u>৳১,৭৭০</u></div></div>
+  <div id="r1" class="row"><div class="av" style="background:#2563eb">শ</div><div class="tx"><b>শাহরিয়ার</b><p>01756-XXXXXX · Mini UPS</p><span class="chip" style="background:#ffedd5;color:#c2410c">ইনকমপ্লিট</span></div><div class="rt">১৫ মিনিট আগে<u>৳২,২৩০</u></div></div>
+  <div id="r2" class="row"><div class="av" style="background:#0891b2">ফ</div><div class="tx"><b>ফারহানা</b><p>01632-XXXXXX · Power Bank</p><span class="chip" style="background:#ffedd5;color:#c2410c">ইনকমপ্লিট</span></div><div class="rt">১ ঘণ্টা আগে<u>৳১,৮৫০</u></div></div>
+  <div id="sh" class="a">
+   <h4>নুসরাত জাহান</h4>
+   <div class="ad">📞 01918-XXXXXX<br>📍 ধানমন্ডি ২৭, ঢাকা<br>🛒 ARAF mini DC UPS · মোট ৳১,৭৭০</div>
+   <div class="bts"><div id="bCall" class="bt">📞 কল</div><div id="bOrd" class="bt">অর্ডারে নিন</div></div>
+   <div id="bSf">🚚 Steadfast এ বুক করুন</div>
+  </div>
+ </div>
+ <div id="call" class="a" style="opacity:0"><div id="cRing" class="a"></div><div class="av">ন</div><b>নুসরাত জাহান</b><div id="cSt">কল হচ্ছে…</div><div id="cB" class="a">জি ভাই, অর্ডারটা দিবো! ✅</div><div id="cEnd" class="a">📞</div></div>
+ <div id="toast" class="a" style="opacity:0">✅ অর্ডারে নেওয়া হয়েছে ও Steadfast এ বুক হয়েছে</div>
+ <div id="sFe" class="a full" style="opacity:0">
+  <div id="fH" class="a ctr">চলে যাওয়া কাস্টমারও<br><span class="g">ফিরে আসে</span> 🔁</div>
+  <div id="fr0" class="a fr" style="top:620px"><i>📝</i><div>ফর্ম অর্ধেক পূরণ করলেও<br><span class="o">তথ্য সেভ থাকে</span></div></div>
+  <div id="fr1" class="a fr" style="top:830px"><i>📞</i><div>এক চাপে কাস্টমারকে কল</div></div>
+  <div id="fr2" class="a fr" style="top:1040px"><i>🚚</i><div>অর্ডারে নিন, বা সরাসরি<br><span class="g">কুরিয়ারে বুক</span></div></div>
+  <div id="fr3" class="a fr" style="top:1250px"><i>🛡️</i><div>ফ্রড চেকও এখানেই</div></div>
+ </div>
+ <div id="sF" class="a full" style="opacity:0">
+  <div id="fRing" class="a"></div>
+  <img id="fLogo" class="a" src="img/cc-logo.svg">
+  <div id="fWord" class="a ctr"><b>cloud</b>commerce</div>
+  <div id="fTag" class="a ctr">একটা অর্ডারও <span class="o">হারাবেন না</span></div>
+  <div id="fTag2" class="a ctr"><span class="g">৩০ দিন ফ্রি</span> চালিয়ে দেখুন</div>
+  <div id="cta" class="a">ইনবক্স করুন 💬<div id="ctas" class="a"></div></div>
+  <div id="fSub" class="a ctr">নিজের ব্র্যান্ডের অনলাইন দোকান</div>
+ </div>
+ <div id="tap" class="a"></div><div id="rip" class="a"></div>
+</div>
+<div id="cf" class="a full"></div>
+<div id="vig" class="a full"></div>
+<div id="flash" class="a full"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const R=(t,a,b)=>cl((t-a)/(b-a));
+const ss=x=>x*x*(3-2*x), sm=x=>x*x*x*(x*(x*6-15)+10);
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), ei=x=>x*x*x, ei4=x=>x*x*x*x;
+const L=(a,b,x)=>a+(b-a)*x;
+const nz=(t,s)=>Math.sin(t*61.3+s)*.5+Math.sin(t*137.1+s*2.1)*.3+Math.sin(t*23.7+s*3.7)*.2;
+const el=x=>x<1?1-Math.pow(1-x,3)*Math.cos(x*4.6):1;
+function pop(e,t,t0,d=.38,extra=''){const x=R(t,t0,t0+d);e.style.opacity=ss(cl(x*3));e.style.transform=`${extra} scale(${.3+.7*el(x)})`;e.style.filter=x<.4?`blur(${(1-x/.4)*8}px)`:'none';return x;}
+function bi(e,t,t0,d=.4,dx=0,dy=30,bl=14){const x=eo5(R(t,t0,t0+d));e.style.opacity=x;e.style.filter=x<1?`blur(${(1-x)*bl}px)`:'none';e.style.transform=`translate(${(1-x)*dx}px,${(1-x)*dy}px)`;return x;}
+function slam(e,t,t0,from=1.8,d=.16){const x=R(t,t0-d,t0);const y=R(t,t0,t0+.35);const s=x<1?L(from,1,sm(x)):1+.05*Math.sin(y*Math.PI*2.2)*(1-y);
+ e.style.opacity=ss(R(t,t0-d,t0-d*.4));e.style.transform=`scale(${s})`;e.style.filter=x<1?`blur(${(1-x)*14}px)`:'none';}
+const BN=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];const bn=n=>String(n).replace(/\d/g,d=>BN[d]);
+const money=n=>'৳'+bn(n.toLocaleString('en-IN'));
+function vis(id,v){const e=typeof id=='string'?$(id):id;e.style.opacity=v;e.style.display=v<=0?'none':(e.dataset.d||'block');return v>0;}
+const B=x=>x*.625;
+const IMP=[[B(5),.7],[B(11),1.0],[B(23.5),.5],[B(34),1.1]];
+const BEATS=[];for(let k=13;k<41;k++)BEATS.push(B(k));
+const TY=[[B(.5),B(1.8),'নুসরাত জাহান'],[B(2),B(3.2),'01918-224466'],[B(3.4),B(4.4),'ধানমন্ডি ২৭, ঢাকা']];
+const CAP=[[B(13),'১','চলে যাওয়া কাস্টমারের লিস্ট'],[B(17.5),'২','এক চাপে কল দিন'],[B(22.3),'৩','অর্ডারে নিন / কুরিয়ারে বুক'],[B(25),'🎉','হারানো অর্ডার ফিরে এলো!']];
+// dust
+const DU=[];{let s=3;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<110;i++){const e=document.createElement('i');$('dust').appendChild(e);DU.push({e,x:130+r()*820,y:420+r()*1100,vx:150+r()*500,vy:-300-r()*600,d:r()*.8,rot:r()*360});}}
+const CF=[];{let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;const cols=['#f97316','#22c55e','#ec4899','#facc15','#818cf8','#06b6d4'];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.background=cols[i%6];$('cf').appendChild(e);CF.push({e,a:r()*Math.PI*2,v:600+r()*800,rot:r()*720-360});}}
+let TAPS=null;
+function ctr(id){const r=$(id).getBoundingClientRect(),c=$('cam').getBoundingClientRect();return [r.left+r.width/2-c.left,r.top+r.height/2-c.top];}
+window.render=function(t){
+ if(!TAPS){$('cam').style.transform='none';['pn','sh'].forEach(i=>{$(i).style.display='block';$(i).style.transform='none';});$('sH').style.transform='none';$('form').style.transform='none';
+  TAPS=[[B(5),...ctr('fx')],[B(16),...ctr('r0')],[B(18),...ctr('bCall')],[B(23),...ctr('bSf')]];}
+ const gray=sm(R(t,B(5.5),B(6.5)))*(1-sm(R(t,B(10),B(11))));
+ $('cam').style.filter=gray>0?`grayscale(${gray})`:'none';$('bgw').style.filter=`grayscale(${gray})`;$('bgw').style.opacity=1-.5*gray;
+ $('bA').style.transform=`translate(${Math.sin(t*.4)*120}px,${Math.cos(t*.3)*100}px)`;$('bB').style.transform=`translate(${Math.cos(t*.35)*120}px,${Math.sin(t*.28)*120}px)`;
+ [$('bA'),$('bB'),$('bC')].forEach((e,i)=>e.style.opacity=[.35,.3,.4][i]);
+ let sh=0;IMP.forEach(([a,g])=>{if(t>=a&&t<a+.5)sh=Math.max(sh,g*Math.exp(-(t-a)*9));});
+ let pu=0;BEATS.forEach(b=>{if(t>=b&&t<b+.3)pu=Math.max(pu,Math.exp(-(t-b)*11));});
+ $('cam').style.transform=`translate(${nz(t,1)*20*sh}px,${nz(t,2)*20*sh}px) scale(${1+.006*pu}) rotate(${nz(t,3)*.8*sh}deg)`;
+ let fl=0;[B(11),B(34)].forEach(F=>{if(t>=F-.25&&t<F)fl=Math.max(fl,ei(R(t,F-.25,F))*.9);if(t>=F&&t<F+.4)fl=Math.max(fl,.9*(1-R(t,F,F+.4)));});$('flash').style.opacity=fl;
+ // hook/sad/rewind
+ if(vis('sH',t<B(11.1)?1:0)){bi($('hT'),t,.1,.4,0,-30);$('hT').style.opacity*=1-R(t,B(5),B(5.5));
+  const fi=eo5(R(t,0,.5));
+  TY.forEach(([a,b,s],i)=>{const e=$('i'+i);const n=Math.round(R(t,a,b)*[...s].length);const on=t>=a-.1&&t<(TY[i+1]?TY[i+1][0]-.1:B(4.6));e.className='in'+(on?' on':'');e.innerHTML=[...s].slice(0,n).join('')+(on?'<span class="car"></span>':'');});
+  // close & dissolve; rewind reassemble
+  const cl_=sm(R(t,B(5),B(5.5)));const dis=R(t,B(7),B(9));const rew=R(t,B(10),B(11));
+  const shown=t<B(7)?1:(t<B(10)?0:sm(rew));
+  $('form').style.transform=`translateY(${(1-fi)*600}px) scale(${1-cl_*.1}) rotate(${cl_*-2}deg)`;$('form').style.opacity=(t<B(7)?fi*(1-.4*cl_):shown*0)+(t>=B(7)&&t<B(7.3)?(1-R(t,B(7),B(7.3)))*.6:0);
+  const dv=t>=B(7)&&t<B(11);$('dust').style.display=dv?'block':'none';
+  if(dv){const p=t<B(10)?eo(R(t,B(7),B(9.5))):1-sm(rew);DU.forEach(d=>{const q=cl(p*1.3-d.d*.3);d.e.style.transform=`translate(${d.x+d.vx*q}px,${d.y+d.vy*q}px) rotate(${d.rot*q}deg) scale(${1-q*.6})`;d.e.style.opacity=(1-q)*(t<B(10)?1:R(t,B(10),B(10.3)));});}
+  if(t<B(5.5)-.17)$('gone').style.opacity=0;else{slam($('gone'),t,B(5.5),2);$('gone').style.opacity*=1-R(t,B(9.6),B(10));}
+  if(t<B(6.5))$('sadT').style.opacity=0;else{bi($('sadT'),t,B(6.5),.5,0,30);$('sadT').style.opacity*=1-R(t,B(9.6),B(10));$('sadT').style.top='1150px';}
+  if(t>=B(10.6)){const z=R(t,B(10.6),B(11.1));$('sH').style.opacity=1-z;}else $('sH').style.opacity=1;}
+ if(vis('sR',t>=B(10.8)&&t<B(13.1)?1:0)){if(t<B(11)-.17)$('rv').style.opacity=0;else slam($('rv'),t,B(11),2);if(t<B(12))$('rvS').style.opacity=0;else bi($('rvS'),t,B(12),.35,0,30);
+  const z=ei(R(t,B(12.4),B(13.1)));$('sR').style.transform=`translateY(${-z*500}px) scale(${1-z*.3})`;$('sR').style.filter=z>.01?`blur(${z*12}px)`:'none';$('sR').style.opacity=1-z;}
+ // caption
+ if(vis('cap',t>=B(12.8)&&t<B(28.2)?1:0)){let k=0;CAP.forEach((c,i)=>{if(t>=c[0]-.2)k=i;});const c0=CAP[k][0];$('capN').textContent=CAP[k][1];$('capT').innerHTML=CAP[k][2];
+  const xin=eo5(R(t,c0-.2,c0+.15));const nx=k<3?CAP[k+1][0]:B(28.5);const xo=ei(R(t,nx-.3,nx-.2));
+  $('capT').style.transform=`translateY(${(1-xin)*70-xo*70}px)`;$('capT').style.opacity=xin*(1-xo);
+  const p=t>=c0&&t<c0+.4?Math.exp(-(t-c0)*8):0;$('capN').style.transform=`scale(${1+.25*p}) rotate(${p*-12}deg)`;
+  const ci=eo5(R(t,B(12.8),B(13.4))),co=ei(R(t,B(27.6),B(28.2)));$('cap').style.opacity=ci*(1-co);$('cap').style.transform=`translateY(${(1-ci)*-120-co*120}px)`;}
+ // panel
+ if(vis('pn',t>=B(12.8)&&t<B(28.3)?1:0)){const ii=eo5(R(t,B(12.8),B(13.5))),io=ei(R(t,B(27.5),B(28.3)));
+  $('pn').style.transform=`translateY(${(1-ii)*1500+io*1600}px) scale(${1-io*.15})`;$('pn').style.filter=io>0?`blur(${io*10}px)`:'none';
+  [B(13.5),B(14),B(14.5)].forEach((a,i)=>{const e=$('r'+i);const p=eo5(R(t,a,a+.4));e.style.opacity=ss(R(t,a,a+.3));e.style.transform=`translateX(${(1-p)*-300}px)`;});
+  $('r0').style.background=t>=B(15.7)&&t<B(16.6)?'#fff7ed':'transparent';
+  const sh_=$('sh');if(t<B(16.2))sh_.style.display='none';else{sh_.style.display='block';const x=eo5(R(t,B(16.2),B(16.8)));sh_.style.transform=`translateY(${(1-x)*900}px)`;}
+  [['bCall',B(18)],['bSf',B(23)]].forEach(([id,a])=>{const p=t>=a&&t<a+.3?Math.sin(R(t,a,a+.3)*Math.PI):0;$(id).style.transform=`scale(${1-.06*p})`;});
+  const st=$('stc');if(t>=B(24)){st.textContent='Processing ✓';st.style.background='#dcfce7';st.style.color='#166534';st.style.transform=`scale(${1+.3*Math.exp(-(t-B(24))*8)})`;}else{st.textContent='ইনকমপ্লিট';st.style.background='#ffedd5';st.style.color='#c2410c';st.style.transform='none';}
+  $('bSf').textContent=t>=B(23.5)?'✓ বুক হয়েছে':'🚚 Steadfast এ বুক করুন';}
+ // call overlay
+ if(vis('call',t>=B(18.2)&&t<B(21.8)?1:0)){const x=R(t,B(18.2),B(18.2)+.4);const o=R(t,B(21.3),B(21.8));$('call').style.opacity=ss(cl(x*2))*(1-o);$('call').style.transform=`translateY(${(1-el(x))*300+o*200}px) scale(${.85+.15*el(x)})`;
+  const con=t>=B(19.5);$('cSt').textContent=con?'০০:'+bn(String(Math.floor((t-B(19.5))*4+3)).padStart(2,'0')):'কল হচ্ছে…';$('cSt').style.color=con?'#4ade80':'#94a3b8';
+  const rp=((t-B(18.2))%0.9)/0.9;$('cRing').style.transform=`scale(${1+rp*.6})`;$('cRing').style.opacity=con?0:(1-rp);
+  if(t<B(20))$('cB').style.opacity=0;else{const y=R(t,B(20),B(20)+.4);$('cB').style.opacity=ss(cl(y*2));$('cB').style.transform=`scale(${.7+.3*el(y)})`;$('cB').style.transformOrigin='left bottom';}}
+ // toast
+ if(vis('toast',t>=B(23.5)&&t<B(28)?1:0)){const x=R(t,B(23.5),B(23.5)+.4);$('toast').style.opacity=ss(cl(x*2))*(1-R(t,B(27.3),B(27.9)));$('toast').style.transform=`translateY(${(1-el(x))*200}px)`;}
+ const cft=t-B(23.5);$('cf').style.display=cft>0&&cft<2?'block':'none';if(cft>0&&cft<2)CF.forEach(c=>{const x=540+Math.cos(c.a)*c.v*cft*.8;const y=1500+Math.sin(c.a)*c.v*cft*.8-700*cft+1100*cft*cft;c.e.style.transform=`translate(${x}px,${y}px) rotate(${c.rot*cft}deg) scaleX(${Math.cos(cft*9+c.a*3)})`;c.e.style.opacity=1-R(cft,1.4,2);});
+ // tap
+ let tp=null;if(TAPS)TAPS.forEach(q=>{if(t>=q[0]-.4&&t<q[0]+.3)tp=q;});
+ if(tp){const [a,x,y]=tp;const k=R(t,a-.4,a-.1);const pr=t<a?1-.12*R(t,a-.1,a):.88+.12*R(t,a,a+.12);const o=R(t,a+.12,a+.3);
+  $('tap').style.opacity=ss(k)*(1-o);$('tap').style.left=x+'px';$('tap').style.top=(y+(1-eo(k))*70)+'px';$('tap').style.transform=`scale(${pr})`;
+  const rr=R(t,a,a+.4);$('rip').style.left=x+'px';$('rip').style.top=y+'px';$('rip').style.opacity=t>=a?(1-rr)*.9:0;$('rip').style.transform=`scale(${1+rr*1.6})`;}else{$('tap').style.opacity=0;$('rip').style.opacity=0;}
+ // features
+ if(vis('sFe',t>=B(28)-.1&&t<B(34)?1:0)){bi($('fH'),t,B(28),.4,0,40);for(let i=0;i<4;i++){const e=$('fr'+i);const c=B(29+i);if(t<c-.1)e.style.opacity=0;else bi(e,t,c-.08,.35,i%2?140:-140,0);e.children[0].style.transform=`scale(${t>=c?1+.3*Math.exp(-(t-c)*8)*Math.sin(R(t,c,c+.4)*Math.PI):1})`;}
+  const z=ei(R(t,B(33.2),B(34)));$('sFe').style.transform=`scale(${1+z*1.4})`;$('sFe').style.filter=z>.01?`blur(${z*14}px)`:'none';$('sFe').style.opacity=1-z*.8;}
+ // finale
+ const F0=B(34);
+ if(vis('sF',t>=F0-.02?1:0)){
+  pop($('fLogo'),t,F0,.5);$('fLogo').style.marginTop=(t>=F0+.6?Math.sin((t-F0-.6)*2)*8:0)+'px';
+  const rg=R(t,F0,F0+.9);$('fRing').style.transform=`scale(${eo(rg)*130})`;$('fRing').style.opacity=(1-rg)*.7;$('fRing').style.borderWidth=Math.max(.05,5/(1+eo(rg)*13))+'px';
+  if(t<B(34.5))$('fWord').style.opacity=0;else bi($('fWord'),t,B(34.5),.4,0,40);
+  if(t<B(35.5)-.05)$('fTag').style.opacity=0;else bi($('fTag'),t,B(35.5)-.05,.35,-120,0);
+  if(t<B(36.5)-.05)$('fTag2').style.opacity=0;else bi($('fTag2'),t,B(36.5)-.05,.35,120,0);
+  if(t<B(37.5)-.08)$('cta').style.opacity=0;else{const x=pop($('cta'),t,B(37.5)-.08,.42);if(x>=1){let p2=0;for(let k=38;k<42;k++){const b=B(k);if(t>=b)p2=Math.max(p2,Math.exp(-(t-b)*8));}$('cta').style.transform=`scale(${1+.045*p2})`;}}
+  const cs=R(t,24.6,25.3);$('ctas').style.left=L(-300,1100,cs)+'px';
+  if(t<B(38.3))$('fSub').style.opacity=0;else bi($('fSub'),t,B(38.3),.4,0,30);
+ }
+};
+window.render(0);
+</script></body></html>

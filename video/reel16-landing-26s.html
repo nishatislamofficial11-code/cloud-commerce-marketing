@@ -1,0 +1,308 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:500;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff2)}
+@font-face{font-family:Hind;font-weight:600;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:NotoB;font-weight:900;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-900-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#fff8ef;font-family:Hind,Inter,system-ui,sans-serif;color:#1c1917;position:relative}
+.a{position:absolute}.full{left:0;top:0;width:1080px;height:1920px}
+.ctr{left:0;width:1080px;text-align:center}
+.blob{border-radius:50%;filter:blur(140px)}
+#cam{transform-origin:540px 960px}
+#flash{background:#fff;opacity:0;z-index:40}
+#grain{background-image:radial-gradient(#00000010 1px,transparent 1px);background-size:22px 22px;z-index:1}
+.g{background:linear-gradient(90deg,#059669,#22c55e);-webkit-background-clip:text;color:transparent}
+.o{background:linear-gradient(90deg,#ea580c,#e11d48);-webkit-background-clip:text;color:transparent}
+.big{font:900 92px/1.25 NotoB,Hind,Inter,sans-serif;white-space:nowrap}
+/* hook */
+#hT{top:180px;font:900 76px/1.25 NotoB,Hind,Inter}
+#ad{left:170px;top:400px;width:740px;border-radius:52px;background:#fff;box-shadow:0 40px 110px #7c2d1233;overflow:hidden}
+#adh{display:flex;align-items:center;gap:20px;padding:30px 34px}
+#adh i{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#f97316,#e11d48);flex:none}
+#adh b{display:block;font:800 38px Hind,Inter}#adh span{font:600 28px Inter,Hind;color:#78716c}
+#ad img{display:block;width:740px;height:600px;object-fit:cover}
+#adf{display:flex;align-items:center;justify-content:space-between;padding:28px 34px;background:#f5f5f4}
+#adf b{font:800 38px Hind,Inter}
+#shop{padding:20px 38px;border-radius:22px;background:#1877f2;color:#fff;font:800 36px Inter,Hind}
+#ctrs{left:120px;top:1480px;width:840px;display:flex;gap:30px}
+.kc{flex:1;height:200px;border-radius:44px;background:#fff;box-shadow:0 20px 60px #7c2d1222;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.kc span{font:700 32px Hind,Inter;color:#78716c}.kc b{font:900 72px NotoB,Inter,Hind}
+#spend b{color:#e11d48}#ords b{color:#a8a29e}
+#no{top:1730px;font:900 80px NotoB,Hind,Inter}
+/* problem */
+#qs{left:0;top:0;width:1080px;height:1920px}
+.q{position:absolute;padding:26px 36px;border-radius:44px;border-bottom-left-radius:12px;background:#fff;box-shadow:0 20px 50px #7c2d1233;font:800 48px Hind,Inter;white-space:nowrap}
+#bye{top:1500px;font:900 74px/1.3 NotoB,Hind,Inter}
+#rv{top:680px}#rvS{top:1000px;font:700 56px Hind,Inter;color:#57534e}
+/* caption */
+#cap{left:90px;top:110px;width:900px;height:150px;border-radius:46px;background:#fff;box-shadow:0 20px 60px #7c2d1222;display:flex;align-items:center;gap:26px;padding:0 30px;overflow:hidden}
+#capN{flex:none;width:96px;height:96px;border-radius:30px;background:linear-gradient(135deg,#f97316,#e11d48);color:#fff;display:flex;align-items:center;justify-content:center;font:900 54px NotoB,Inter}
+#capT{font:900 52px/1.2 NotoB,Hind,Inter;white-space:nowrap}
+/* phone landing page */
+#ph{left:150px;top:310px;width:780px;height:1480px;border-radius:80px;background:#111;padding:22px;box-shadow:0 60px 140px #7c2d1244}
+#scr{position:relative;width:736px;height:1436px;border-radius:60px;background:#fff;overflow:hidden}
+#stk{left:0;top:0;width:736px;height:130px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:30px 34px 0;z-index:3;font:800 34px Hind,Inter}
+#stk span{padding:12px 26px;border-radius:999px;background:linear-gradient(90deg,#f97316,#e11d48);font:800 30px Hind,Inter}
+#lp{left:0;top:130px;width:736px}
+.sec{position:relative;overflow:hidden}
+#s1{height:980px;background:linear-gradient(180deg,#fff7ed,#fff)}
+#s1 img{position:absolute;left:68px;top:30px;width:600px;height:480px;object-fit:cover;border-radius:40px}
+#s1 h2{position:absolute;left:40px;top:540px;width:656px;text-align:center;font:900 46px/1.3 NotoB,Inter,Hind}
+#pr{position:absolute;left:0;top:670px;width:736px;text-align:center;font:900 76px NotoB,Inter}
+#pr s{font:700 44px Inter,Hind;color:#a8a29e;margin-left:16px}
+#urg{position:absolute;left:88px;top:790px;width:560px;height:84px;border-radius:999px;background:#fee2e2;color:#b91c1c;display:flex;align-items:center;justify-content:center;font:800 34px Hind,Inter}
+#stock{position:absolute;left:40px;top:900px;width:656px;text-align:center;font:700 32px Hind,Inter;color:#c2410c}
+#s2{height:700px;padding:40px 40px 0}
+.st{font:900 44px/1.3 NotoB,Hind,Inter;text-align:center;margin-bottom:28px}
+.bl{display:flex;align-items:center;gap:20px;height:110px;border-radius:30px;background:#f0fdf4;margin-bottom:18px;padding:0 26px;font:700 36px Hind,Inter}
+.bl i{font-style:normal;width:60px;height:60px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font:900 34px Inter;flex:none}
+#s3{height:640px;padding:30px 40px 0;background:#fafaf9}
+.rvc{border-radius:34px;background:#fff;box-shadow:0 10px 30px #0000000f;padding:26px 30px;margin-bottom:22px}
+.rvc b{display:block;font:800 36px Hind,Inter}.rvc u{text-decoration:none;color:#f59e0b;font-size:34px;letter-spacing:4px}.rvc p{font:600 34px/1.4 Hind,Inter;color:#44403c;margin-top:6px}
+#s4{height:500px;padding:40px}
+#obtn{height:130px;border-radius:40px;background:linear-gradient(90deg,#f97316,#e11d48);color:#fff;display:flex;align-items:center;justify-content:center;font:900 50px NotoB,Hind,Inter;box-shadow:0 20px 50px #e11d4855}
+#trust{display:flex;gap:18px;margin-top:30px}#trust div{flex:1;height:120px;border-radius:30px;background:#f5f5f4;display:flex;align-items:center;justify-content:center;text-align:center;font:700 30px/1.3 Hind,Inter}
+#co{left:0;top:1436px;width:736px;height:1000px;border-radius:56px 56px 0 0;background:#fff;box-shadow:0 -30px 80px #0003;padding:44px 40px;z-index:4}
+#co h4{font:900 46px NotoB,Hind,Inter;margin-bottom:24px}
+.in{height:96px;border-radius:26px;border:3px solid #e7e5e4;display:flex;align-items:center;padding:0 26px;font:600 40px Hind,Inter;margin-bottom:20px;white-space:nowrap;color:#1c1917}
+.in.on{border-color:#ea580c;box-shadow:0 0 0 6px #ea580c22}
+.car{display:inline-block;width:3px;height:44px;background:#ea580c;margin-left:3px;vertical-align:middle}
+#cbtn{height:120px;border-radius:36px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;font:900 46px NotoB,Hind,Inter;margin-top:10px}
+#dim{left:0;top:0;width:736px;height:1436px;background:#0007;z-index:4}
+#ok{left:68px;top:420px;width:600px;height:560px;border-radius:56px;background:#fff;z-index:5;text-align:center;padding-top:70px}
+#ok i{font-style:normal;display:block;width:200px;height:200px;margin:0 auto;border-radius:50%;background:#22c55e;color:#fff;font:900 120px/200px Inter}
+#ok b{display:block;font:900 54px NotoB,Hind,Inter;margin-top:40px}#ok p{font:700 34px Hind,Inter;color:#78716c;margin-top:10px}
+#tap{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:#ffffff88;border:6px solid #1c1917;box-shadow:0 8px 30px #0005;z-index:20;opacity:0}
+#rip{left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #ea580c;z-index:20;opacity:0}
+#cf{z-index:25}#cf i{position:absolute;width:20px;height:30px;border-radius:5px}
+/* pixel */
+#pxH{top:200px;font:900 78px/1.3 NotoB,Hind,Inter}
+#beams{left:0;top:0;width:1080px;height:1920px}
+.px{width:300px;height:200px;border-radius:44px;background:#fff;box-shadow:0 20px 60px #7c2d1222;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:800 32px/1.2 Inter,Hind;text-align:center}
+.px img{width:70px;height:70px}.px em{font-style:normal;font-size:62px;line-height:70px}
+#node{left:290px;top:1240px;width:500px;height:170px;border-radius:50px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;font:900 52px NotoB,Hind,Inter;box-shadow:0 30px 70px #16a34a55}
+#pxS{top:1500px;font:800 56px/1.4 Hind,Inter}
+#chart{left:140px;top:560px;width:800px;height:640px;border-radius:56px;background:#fff;box-shadow:0 30px 90px #7c2d1222;padding:40px}
+#chart h5{font:900 44px NotoB,Hind,Inter}
+#bars{position:absolute;left:60px;bottom:60px;width:680px;height:400px;display:flex;align-items:flex-end;gap:26px}
+#bars i{flex:1;border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,#f97316,#fdba74)}
+#cnum{position:absolute;right:50px;top:36px;font:900 64px NotoB,Inter;color:#16a34a}
+#tgt{top:1300px;font:900 72px/1.3 NotoB,Hind,Inter}
+/* features */
+#fH{top:260px;font:900 84px/1.3 NotoB,Hind,Inter}
+.fr{left:90px;width:900px;height:190px;border-radius:46px;background:#fff;box-shadow:0 20px 60px #7c2d1218;display:flex;align-items:center;gap:28px;padding:0 40px;font:800 46px/1.25 Hind,Inter}
+.fr i{font-style:normal;width:108px;height:108px;border-radius:32px;display:flex;align-items:center;justify-content:center;font-size:58px;flex:none;background:#fff1e6}
+/* finale */
+#fLogo{left:400px;top:460px;width:280px;height:280px;border-radius:70px;box-shadow:0 40px 120px #ea580c55}
+#fRing{left:540px;top:600px;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:5px solid #ea580c}
+#fWord{top:790px;font:400 120px Inter,sans-serif;letter-spacing:-3px}#fWord b{font-weight:800}
+#fTag{top:980px;font:900 76px/1.25 NotoB,Hind,Inter}
+#fTag2{top:1095px;font:900 70px/1.25 NotoB,Hind,Inter}
+#cta{left:140px;top:1290px;width:800px;height:170px;border-radius:44px;background:linear-gradient(90deg,#f97316,#e11d48);color:#fff;display:flex;align-items:center;justify-content:center;font:700 72px Hind,Inter;box-shadow:0 30px 70px #e11d4866;overflow:hidden}
+#ctas{left:-300px;top:0;width:200px;height:170px;background:linear-gradient(100deg,transparent,#ffffff88,transparent)}
+#fSub{top:1510px;font:600 44px Hind,Inter;color:#57534e}
+</style></head><body>
+<div id="bgw" class="a full">
+ <div id="bA" class="a blob" style="width:1000px;height:1000px;left:-300px;top:100px;background:#fdba74"></div>
+ <div id="bB" class="a blob" style="width:1000px;height:1000px;left:400px;top:1000px;background:#fda4af"></div>
+ <div id="bC" class="a blob" style="width:800px;height:800px;left:300px;top:-300px;background:#fde68a"></div>
+</div>
+<div id="grain" class="a full"></div>
+<div id="cam" class="a full">
+ <div id="sH" class="a full">
+  <div id="hT" class="a ctr">অ্যাডে টাকা যাচ্ছে… 💸</div>
+  <div id="ad" class="a">
+   <div id="adh"><i></i><div><b>আপনার দোকান</b><span>Sponsored · 🌐</span></div></div>
+   <img src="img/phb/bigmax.jpg">
+   <div id="adf"><b>২০০০০mAh পাওয়ার ব্যাংক</b><div id="shop">Shop Now</div></div>
+  </div>
+  <div id="ctrs" class="a"><div id="spend" class="kc"><span>অ্যাড খরচ</span><b id="spN">৳০</b></div><div id="ords" class="kc"><span>অর্ডার</span><b id="orN">০</b></div></div>
+  <div id="no" class="a ctr">অর্ডার <span class="o">আসছে না?</span> 😩</div>
+ </div>
+ <div id="sP" class="a full" style="opacity:0">
+  <div id="qs" class="a">
+   <div id="q0" class="q" style="left:110px;top:430px">দাম কত ভাই? 🤔</div>
+   <div id="q1" class="q" style="left:380px;top:640px">ডেলিভারি চার্জ কত?</div>
+   <div id="q2" class="q" style="left:160px;top:850px">অর্ডার করবো কিভাবে?</div>
+   <div id="q3" class="q" style="left:420px;top:1060px">রিভিউ আছে? 😕</div>
+  </div>
+  <div id="bye" class="a ctr">উত্তর খুঁজতে খুঁজতে<br>কাস্টমার <span class="o">চলে গেল</span> 👋</div>
+ </div>
+ <div id="sR" class="a full" style="opacity:0">
+  <div id="rv" class="a ctr big">এক পেজেই<br><span class="o">সব উত্তর + অর্ডার</span></div>
+  <div id="rvS" class="a ctr">Cloud Commerce ল্যান্ডিং পেজ 🚀</div>
+ </div>
+ <div id="cap" class="a" data-d="flex" style="opacity:0"><div id="capN"></div><div id="capT"></div></div>
+ <div id="ph" class="a" style="opacity:0"><div id="scr">
+  <div id="stk" class="a"><div>⚡ এক্সক্লুসিভ অফার</div><span>শপ নাউ</span></div>
+  <div id="lp" class="a">
+   <div id="s1" class="sec"><img src="img/phb/bigmax.jpg"><h2>BIGMAX 20000mAh<br>পাওয়ার ব্যাংক</h2><div id="pr">৳১,৮৫০<s>৳২,৫০০</s></div><div id="urg">⏰ অফারটি সীমিত সময়ের জন্য!</div><div id="stock">🔥 স্টক সীমিত তাই দ্রুত আপনারটি নিয়ে নিন</div></div>
+   <div id="s2" class="sec"><div class="st">কেন এই প্রোডাক্টটি ব্যবহার করবেন?</div>
+    <div id="b0" class="bl"><i>✓</i>একসাথে ২টা ফোন চার্জ</div>
+    <div id="b1" class="bl"><i>✓</i>২২.৫W ফাস্ট চার্জিং</div>
+    <div id="b2" class="bl"><i>✓</i>৬ মাসের ওয়ারেন্টি</div>
+    <div id="b3" class="bl"><i>✓</i>হাতে পেয়ে টাকা দিন</div></div>
+   <div id="s3" class="sec"><div class="st">কাস্টমারদের মতামত</div>
+    <div id="v0" class="rvc"><b>মোঃ রহিম <u>★★★★★</u></b><p>অসাধারণ কোয়ালিটি, ডেলিভারিও অনেক ফাস্ট ছিল।</p></div>
+    <div id="v1" class="rvc"><b>সুমাইয়া <u>★★★★★</u></b><p>যেমন দেখেছি ঠিক তেমনই পেয়েছি 👍</p></div></div>
+   <div id="s4" class="sec"><div id="obtn">🛒 অর্ডার করতে চাই</div><div id="trust"><div>🚚 সারা দেশে<br>ডেলিভারি</div><div>💵 ক্যাশ অন<br>ডেলিভারি</div><div>↩️ সহজ<br>রিটার্ন</div></div></div>
+  </div>
+  <div id="dim" class="a" style="opacity:0"></div>
+  <div id="co" class="a"><h4>অর্ডার করতে তথ্য দিন</h4><div id="i0" class="in"></div><div id="i1" class="in"></div><div id="i2" class="in"></div><div id="cbtn">✓ অর্ডার কনফার্ম করুন</div></div>
+  <div id="ok" class="a" style="opacity:0"><i>✓</i><b>অর্ডার হয়ে গেছে!</b><p>ধন্যবাদ, শীঘ্রই কল পাবেন 📞</p></div>
+ </div></div>
+ <div id="sX" class="a full" style="opacity:0">
+  <div id="pxH" class="a ctr">প্রতিটা অর্ডারের খবর<br><span class="o">অ্যাডে পৌঁছে যায়</span> 📡</div>
+  <svg id="beams" class="a" viewBox="0 0 1080 1920"><defs><linearGradient id="bg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs>
+   <path id="p0" d="M540 1240 C 540 1000, 200 900, 200 820" fill="none" stroke="url(#bg1)" stroke-width="10" stroke-linecap="round"/>
+   <path id="p1" d="M540 1240 C 540 1060, 540 960, 540 820" fill="none" stroke="url(#bg1)" stroke-width="10" stroke-linecap="round"/>
+   <path id="p2" d="M540 1240 C 540 1000, 880 900, 880 820" fill="none" stroke="url(#bg1)" stroke-width="10" stroke-linecap="round"/>
+   <circle id="d0" r="18" fill="#f97316"/><circle id="d1" r="18" fill="#f97316"/><circle id="d2" r="18" fill="#f97316"/></svg>
+  <div id="x0" class="a px" style="left:50px;top:600px"><img src="img/facebook.svg">Meta Pixel<br>+ CAPI</div>
+  <div id="x1" class="a px" style="left:390px;top:600px"><img src="img/tiktok.svg">TikTok<br>Pixel</div>
+  <div id="x2" class="a px" style="left:730px;top:600px"><em>📊</em>Google<br>Analytics 4</div>
+  <div id="node" class="a">🛒 নতুন অর্ডার ✓</div>
+  <div id="pxS" class="a ctr">অ্যাড শেখে কে কিনছে —<br>তারপর <span class="g">ঠিক কাস্টমার</span> খোঁজে 🎯</div>
+  <div id="chart" class="a" style="opacity:0"><h5>📈 অর্ডার বাড়ছে</h5><div id="cnum">+০</div><div id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div id="tgt" class="a ctr" style="opacity:0">অ্যাডের প্রতিটা টাকা<br><span class="g">কাজে লাগে</span> 💰</div>
+ </div>
+ <div id="sFe" class="a full" style="opacity:0">
+  <div id="fH" class="a ctr">সেল বাড়ানোর<br><span class="o">সব টুলস এক জায়গায়</span></div>
+  <div id="fr0" class="a fr" style="top:620px"><i>📄</i><div>রেডি টেমপ্লেট — শুধু<br><span class="o">ছবি আর লেখা বসান</span></div></div>
+  <div id="fr1" class="a fr" style="top:840px"><i>🛒</i><div>পেজেই অর্ডার ফর্ম</div></div>
+  <div id="fr2" class="a fr" style="top:1060px"><i>📡</i><div>Pixel · CAPI · TikTok · GA4<br><span class="g">ট্র্যাকিং রেডি</span></div></div>
+  <div id="fr3" class="a fr" style="top:1280px"><i>📦</i><div>অর্ডার সরাসরি ড্যাশবোর্ডে</div></div>
+ </div>
+ <div id="sF" class="a full" style="opacity:0">
+  <div id="fRing" class="a"></div>
+  <img id="fLogo" class="a" src="img/cc-logo.svg">
+  <div id="fWord" class="a ctr"><b>cloud</b>commerce</div>
+  <div id="fTag" class="a ctr">অ্যাড দিন, <span class="o">অর্ডার নিন</span></div>
+  <div id="fTag2" class="a ctr"><span class="g">৩০ দিন ফ্রি</span> চালিয়ে দেখুন</div>
+  <div id="cta" class="a">ইনবক্স করুন 💬<div id="ctas" class="a"></div></div>
+  <div id="fSub" class="a ctr">নিজের ব্র্যান্ডের অনলাইন দোকান</div>
+ </div>
+ <div id="tap" class="a"></div><div id="rip" class="a"></div>
+</div>
+<div id="cf" class="a full"></div>
+<div id="flash" class="a full"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const R=(t,a,b)=>cl((t-a)/(b-a));
+const ss=x=>x*x*(3-2*x), sm=x=>x*x*x*(x*(x*6-15)+10);
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), ei=x=>x*x*x, ei4=x=>x*x*x*x;
+const L=(a,b,x)=>a+(b-a)*x;
+const nz=(t,s)=>Math.sin(t*61.3+s)*.5+Math.sin(t*137.1+s*2.1)*.3+Math.sin(t*23.7+s*3.7)*.2;
+const el=x=>x<1?1-Math.pow(1-x,3)*Math.cos(x*4.6):1;
+function pop(e,t,t0,d=.38,extra=''){const x=R(t,t0,t0+d);e.style.opacity=ss(cl(x*3));e.style.transform=`${extra} scale(${.3+.7*el(x)})`;e.style.filter=x<.4?`blur(${(1-x/.4)*8}px)`:'none';return x;}
+function bi(e,t,t0,d=.4,dx=0,dy=30,bl=14){const x=eo5(R(t,t0,t0+d));e.style.opacity=x;e.style.filter=x<1?`blur(${(1-x)*bl}px)`:'none';e.style.transform=`translate(${(1-x)*dx}px,${(1-x)*dy}px)`;return x;}
+function slam(e,t,t0,from=1.8,d=.16){const x=R(t,t0-d,t0);const y=R(t,t0,t0+.35);const s=x<1?L(from,1,sm(x)):1+.05*Math.sin(y*Math.PI*2.2)*(1-y);
+ e.style.opacity=ss(R(t,t0-d,t0-d*.4));e.style.transform=`scale(${s})`;e.style.filter=x<1?`blur(${(1-x)*14}px)`:'none';}
+const BN=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];const bn=n=>String(n).replace(/\d/g,d=>BN[d]);
+const money=n=>'৳'+bn(n.toLocaleString('en-IN'));
+function vis(id,v){const e=typeof id=='string'?$(id):id;e.style.opacity=v;e.style.display=v<=0?'none':(e.dataset.d||'block');return v>0;}
+const B=x=>x*.5;
+const IMP=[[B(4),.7],[B(10),1.1],[B(28),.5],[B(34),.6],[B(43),1.1]];
+const BEATS=[];for(let k=12;k<52;k++)BEATS.push(B(k));
+const TY=[[B(25.8),B(26.3),'রাকিব হাসান'],[B(26.35),B(26.8),'01712-345678'],[B(26.85),B(27.3),'মিরপুর ১০, ঢাকা']];
+const CAP=[[B(12),'১','অফার আর দাম — শুরুতেই'],[B(16.5),'২','কেন কিনবে — সব লেখা'],[B(20.5),'৩','রিভিউ দেখে বিশ্বাস'],[B(24),'৪','এক চাপে অর্ডার ✓']];
+// scroll keyframes (lp translateY)
+const SC=[[B(16.5),0],[B(17.3),-900],[B(20.5),-900],[B(21.3),-1514]];
+function scrollAt(t){let y=0;for(let i=0;i<SC.length;i+=2){const [a,y0]=SC[i],[b,y1]=SC[i+1];if(t>=a)y=L(y0,y1,sm(R(t,a,b)));}return y;}
+const CF=[];{let s=9;const r=()=>(s=(s*16807)%2147483647)/2147483647;const cols=['#f97316','#22c55e','#e11d48','#facc15','#818cf8','#06b6d4'];for(let i=0;i<60;i++){const e=document.createElement('i');e.style.background=cols[i%6];$('cf').appendChild(e);CF.push({e,a:r()*Math.PI*2,v:600+r()*800,rot:r()*720-360});}}
+let TAPS=null;
+function ctr(id){const r=$(id).getBoundingClientRect(),c=$('cam').getBoundingClientRect();return [r.left+r.width/2-c.left,r.top+r.height/2-c.top];}
+window.render=function(t){
+ if(!TAPS){$('cam').style.transform='none';$('sH').style.display='block';$('ad').style.transform='none';$('ph').style.display='block';$('ph').style.transform='none';$('lp').style.transform='none';$('co').style.transform='none';
+  const s=ctr('shop');const o=ctr('obtn');const y=-1514;$('lp').style.transform=`translateY(${y}px)`;const o2=ctr('obtn');$('lp').style.transform='none';
+  $('co').style.transform='translateY(-1000px)';const cb=ctr('cbtn');$('co').style.transform='none';
+  TAPS=[[B(6),...s],[B(25),...o2],[B(27.5),...cb]];}
+ $('bA').style.transform=`translate(${Math.sin(t*.4)*120}px,${Math.cos(t*.3)*100}px)`;$('bB').style.transform=`translate(${Math.cos(t*.35)*120}px,${Math.sin(t*.28)*120}px)`;
+ [$('bA'),$('bB'),$('bC')].forEach((e,i)=>e.style.opacity=[.55,.45,.5][i]);
+ let sh=0;IMP.forEach(([a,g])=>{if(t>=a&&t<a+.5)sh=Math.max(sh,g*Math.exp(-(t-a)*9));});
+ let pu=0;BEATS.forEach(b=>{if(t>=b&&t<b+.3)pu=Math.max(pu,Math.exp(-(t-b)*11));});
+ $('cam').style.transform=`translate(${nz(t,1)*20*sh}px,${nz(t,2)*20*sh}px) scale(${1+.005*pu}) rotate(${nz(t,3)*.8*sh}deg)`;
+ let fl=0;[B(10),B(43)].forEach(F=>{if(t>=F-.25&&t<F)fl=Math.max(fl,ei(R(t,F-.25,F))*.9);if(t>=F&&t<F+.4)fl=Math.max(fl,.9*(1-R(t,F,F+.4)));});$('flash').style.opacity=fl;
+ // hook
+ if(vis('sH',t<B(7.2)?1:0)){bi($('hT'),t,.05,.4,0,-40);
+  const ai=eo5(R(t,0,.55));$('ad').style.transform=`translateY(${(1-ai)*500}px) scale(${.9+.1*ai})`;$('ad').style.opacity=ai;
+  [['spend',.3],['ords',.45]].forEach(([id,a])=>bi($(id),t,a,.4,0,80));
+  const sp=Math.round(eo(R(t,.5,B(4)))*5000/50)*50;$('spN').textContent=money(sp);
+  const op=t>=B(4)&&t<B(4)+.4?Math.sin(R(t,B(4),B(4)+.4)*Math.PI*3)*(1-R(t,B(4),B(4)+.4)):0;$('ords').style.transform=`translateX(${op*24}px)`;$('orN').style.color=t>=B(4)?'#e11d48':'#a8a29e';
+  if(t<B(4)-.17)$('no').style.opacity=0;else slam($('no'),t,B(4),1.9);
+  const p=t>=B(6)&&t<B(6)+.3?Math.sin(R(t,B(6),B(6)+.3)*Math.PI):0;$('shop').style.transform=`scale(${1-.08*p})`;
+  const z=ei(R(t,B(6.3),B(7.2)));$('sH').style.transform=`scale(${1+z*.5})`;$('sH').style.filter=z>.01?`blur(${z*16}px)`:'none';$('sH').style.opacity=1-z;}
+ // problem
+ if(vis('sP',t>=B(6.4)&&t<B(10.1)?1:0)){$('sP').style.opacity=1;
+  for(let i=0;i<4;i++){const e=$('q'+i);const a=B(6.6+i*.7);if(t<a){e.style.opacity=0;continue;}const x=pop(e,t,a,.38);const w=t>=B(8.9)?R(t,B(8.9),B(9.6)):0;e.style.transform+=` translate(${nz(t,i)*6}px,${w*-200}px)`;e.style.opacity*=1-w;}
+  if(t<B(8.9))$('bye').style.opacity=0;else bi($('bye'),t,B(8.9),.4,0,40);
+  $('sP').style.filter=`grayscale(${R(t,B(8.9),B(9.5))*.8})`;}
+ // reveal
+ if(vis('sR',t>=B(10)-.2&&t<B(12.6)?1:0)){$('sR').style.opacity=1;if(t<B(10)-.17)$('rv').style.opacity=0;else slam($('rv'),t,B(10),2);if(t<B(11))$('rvS').style.opacity=0;else bi($('rvS'),t,B(11),.35,0,30);
+  const z=ei(R(t,B(11.8),B(12.6)));$('sR').style.transform=`translateY(${-z*500}px) scale(${1-z*.3})`;$('sR').style.filter=z>.01?`blur(${z*12}px)`:'none';$('sR').style.opacity=1-z;}
+ // caption
+ if(vis('cap',t>=B(11.8)&&t<B(30.2)?1:0)){let k=0;CAP.forEach((c,i)=>{if(t>=c[0]-.2)k=i;});const c0=CAP[k][0];$('capN').textContent=CAP[k][1];$('capT').innerHTML=CAP[k][2];
+  const xin=eo5(R(t,c0-.2,c0+.15));const nx=k<3?CAP[k+1][0]:B(31);const xo=ei(R(t,nx-.3,nx-.2));
+  $('capT').style.transform=`translateY(${(1-xin)*70-xo*70}px)`;$('capT').style.opacity=xin*(1-xo);
+  const p=t>=c0&&t<c0+.4?Math.exp(-(t-c0)*8):0;$('capN').style.transform=`scale(${1+.25*p}) rotate(${p*-12}deg)`;
+  const ci=eo5(R(t,B(11.8),B(12.4))),co=ei(R(t,B(29.6),B(30.2)));$('cap').style.opacity=ci*(1-co);$('cap').style.transform=`translateY(${(1-ci)*-120-co*120}px)`;}
+ // phone
+ if(vis('ph',t>=B(11.8)&&t<B(30.6)?1:0)){const ii=eo5(R(t,B(11.8),B(12.6))),io=ei(R(t,B(29.6),B(30.6)));
+  $('ph').style.opacity=1;$('ph').style.transform=`translateY(${(1-ii)*1600}px) rotate(${(1-ii)*8}deg) scale(${1-io*.6})`;$('ph').style.filter=io>.01?`blur(${io*10}px)`:'none';$('ph').style.opacity=1-io;
+  $('lp').style.transform=`translateY(${scrollAt(t)}px)`;
+  // hero anims
+  const hi=R(t,B(12.4),B(13.2));$('s1').children[0].style.transform=`scale(${1.15-.15*eo(hi)})`;
+  ['pr','urg','stock'].forEach((id,i)=>{const a=B(13+i*.7);if(t<a)$(id).style.opacity=0;else pop($(id),t,a,.4);});
+  if(t>=B(15)){$('urg').style.transform=`scale(${1+.04*Math.sin((t-B(15))*9)})`;}
+  for(let i=0;i<4;i++){const e=$('b'+i);const a=B(17.5+i*.5);if(t<a){e.style.opacity=.15;e.style.transform='translateX(-40px)';}else bi(e,t,a,.35,-60,0);}
+  for(let i=0;i<2;i++){const e=$('v'+i);const a=B(21.3+i*.6);if(t<a){e.style.opacity=.15;}else pop(e,t,a,.4);}
+  const p=t>=B(25)&&t<B(25)+.3?Math.sin(R(t,B(25),B(25)+.3)*Math.PI):0;$('obtn').style.transform=`scale(${1-.06*p})`;
+  // checkout sheet
+  const cs=eo5(R(t,B(25.2),B(25.8)));$('co').style.transform=`translateY(${-cs*1000}px)`;$('dim').style.opacity=cs*(1-R(t,B(28),B(28.4)));$('dim').style.display=cs>0?'block':'none';
+  TY.forEach(([a,b,s],i)=>{const e=$('i'+i);const n=Math.round(R(t,a,b)*[...s].length);const on=t>=a-.05&&t<(TY[i+1]?TY[i+1][0]-.03:B(27.4));e.className='in'+(on?' on':'');e.innerHTML=n?[...s].slice(0,n).join('')+(on?'<span class="car"></span>':''):(['আপনার নাম','মোবাইল নাম্বার','পূর্ণ ঠিকানা'][i]+(on?'<span class="car"></span>':''));e.style.color=n?'#1c1917':'#a8a29e';});
+  const p2=t>=B(27.5)&&t<B(27.5)+.3?Math.sin(R(t,B(27.5),B(27.5)+.3)*Math.PI):0;$('cbtn').style.transform=`scale(${1-.06*p2})`;
+  if(t>=B(28)){$('co').style.transform=`translateY(${-1000+eo(R(t,B(28),B(28.5)))*1100}px)`;}
+  if(t<B(28))$('ok').style.opacity=0;else pop($('ok'),t,B(28),.45);}
+ const cft=t-B(28);$('cf').style.display=cft>0&&cft<2?'block':'none';if(cft>0&&cft<2)CF.forEach(c=>{const x=540+Math.cos(c.a)*c.v*cft*.8;const y=1000+Math.sin(c.a)*c.v*cft*.8-700*cft+1100*cft*cft;c.e.style.transform=`translate(${x}px,${y}px) rotate(${c.rot*cft}deg) scaleX(${Math.cos(cft*9+c.a*3)})`;c.e.style.opacity=1-R(cft,1.4,2);});
+ // tap
+ let tp=null;if(TAPS)TAPS.forEach(q=>{if(t>=q[0]-.4&&t<q[0]+.3)tp=q;});
+ if(tp){const [a,x,y]=tp;const k=R(t,a-.4,a-.1);const pr=t<a?1-.12*R(t,a-.1,a):.88+.12*R(t,a,a+.12);const o=R(t,a+.12,a+.3);
+  $('tap').style.opacity=ss(k)*(1-o);$('tap').style.left=x+'px';$('tap').style.top=(y+(1-eo(k))*70)+'px';$('tap').style.transform=`scale(${pr})`;
+  const rr=R(t,a,a+.4);$('rip').style.left=x+'px';$('rip').style.top=y+'px';$('rip').style.opacity=t>=a?(1-rr)*.9:0;$('rip').style.transform=`scale(${1+rr*1.6})`;}else{$('tap').style.opacity=0;$('rip').style.opacity=0;}
+ // pixel scene
+ if(vis('sX',t>=B(30)&&t<B(37.4)?1:0)){$('sX').style.opacity=1;
+  const n=pop($('node'),t,B(30.2),.45);
+  bi($('pxH'),t,B(30),.4,0,-40);
+  for(let i=0;i<3;i++){const e=$('x'+i);const a=B(30.5+i*.25);if(t<a)e.style.opacity=0;else bi(e,t,a,.35,0,-60);
+   const pth=$('p'+i),len=pth.getTotalLength();const g=R(t,B(30.6+i*.5),B(31+i*.5));pth.style.strokeDasharray=len;pth.style.strokeDashoffset=len*(1-eo(g));
+   const d=$('d'+i);const u=((t-B(31))*1.2+i*.33)%1;const pt=pth.getPointAtLength(len*(1-u));d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);d.style.opacity=t>=B(31+i*.5)?Math.sin(u*Math.PI):0;
+   const hit=B(31+i*.5);e.style.boxShadow=t>=hit?`0 0 0 ${10*Math.exp(-(t-hit)*5)}px #22c55e66, 0 20px 60px #7c2d1222`:'';}
+  if(t<B(32.4))$('pxS').style.opacity=0;else bi($('pxS'),t,B(32.4),.4,0,40);
+  // chart swap at B34
+  const sw=sm(R(t,B(33.8),B(34.3)));$('beams').style.opacity=1-sw;if(sw>0)['pxS','node','x0','x1','x2'].forEach(id=>{$(id).style.opacity=parseFloat($(id).style.opacity)*(1-sw);});
+  $('pxH').innerHTML=t<B(34)?'প্রতিটা অর্ডারের খবর<br><span class="o">অ্যাডে পৌঁছে যায়</span> 📡':'ঠিক কাস্টমার পেলে<br><span class="g">অর্ডার বাড়ে</span> 🚀';
+  if(t>=B(33.8)&&t<B(34.4)){const q=t<B(34)?1-R(t,B(33.8),B(34)):R(t,B(34),B(34.4));$('pxH').style.opacity=q;}
+  if(t<B(34)){$('chart').style.opacity=0;$('tgt').style.opacity=0;}else{pop($('chart'),t,B(34),.45);
+   const H=[.18,.25,.3,.42,.55,.72,.95];[...$('bars').children].forEach((e,i)=>{const g=eo5(R(t,B(34.4+i*.4),B(34.4+i*.4)+.5));e.style.height=(H[i]*400*g)+'px';});
+   $('cnum').textContent='+'+bn(Math.round(eo(R(t,B(34.4),B(37)))*27));
+   if(t<B(35.5))$('tgt').style.opacity=0;else bi($('tgt'),t,B(35.5),.4,0,40);}
+  const z=ei(R(t,B(36.6),B(37.4)));$('sX').style.transform=`scale(${1+z*1.3})`;$('sX').style.filter=z>.01?`blur(${z*14}px)`:'none';$('sX').style.opacity=1-z*.9;}
+ // features
+ if(vis('sFe',t>=B(37)-.1&&t<B(43)?1:0)){bi($('fH'),t,B(37),.4,0,40);for(let i=0;i<4;i++){const e=$('fr'+i);const c=B(38+i);if(t<c-.1)e.style.opacity=0;else bi(e,t,c-.08,.35,i%2?140:-140,0);e.children[0].style.transform=`scale(${t>=c?1+.3*Math.exp(-(t-c)*8)*Math.sin(R(t,c,c+.4)*Math.PI):1})`;}
+  const z=ei(R(t,B(42.2),B(43)));$('sFe').style.transform=`scale(${1+z*1.4})`;$('sFe').style.filter=z>.01?`blur(${z*14}px)`:'none';$('sFe').style.opacity=1-z*.8;}
+ // finale
+ const F0=B(43);
+ if(vis('sF',t>=F0-.02?1:0)){
+  pop($('fLogo'),t,F0,.5);$('fLogo').style.marginTop=(t>=F0+.6?Math.sin((t-F0-.6)*2)*8:0)+'px';
+  const rg=R(t,F0,F0+.9);$('fRing').style.transform=`scale(${eo(rg)*130})`;$('fRing').style.opacity=(1-rg)*.7;$('fRing').style.borderWidth=Math.max(.05,5/(1+eo(rg)*13))+'px';
+  if(t<B(43.5))$('fWord').style.opacity=0;else bi($('fWord'),t,B(43.5),.4,0,40);
+  if(t<B(44.5)-.05)$('fTag').style.opacity=0;else bi($('fTag'),t,B(44.5)-.05,.35,-120,0);
+  if(t<B(45.5)-.05)$('fTag2').style.opacity=0;else bi($('fTag2'),t,B(45.5)-.05,.35,120,0);
+  if(t<B(46.5)-.08)$('cta').style.opacity=0;else{const x=pop($('cta'),t,B(46.5)-.08,.42);if(x>=1){let p2=0;for(let k=47;k<52;k++){const b=B(k);if(t>=b)p2=Math.max(p2,Math.exp(-(t-b)*8));}$('cta').style.transform=`scale(${1+.045*p2})`;}}
+  const cs=R(t,24.3,25);$('ctas').style.left=L(-300,1100,cs)+'px';
+  if(t<B(47.3))$('fSub').style.opacity=0;else bi($('fSub'),t,B(47.3),.4,0,30);
+ }
+};
+window.render(0);
+</script></body></html>
