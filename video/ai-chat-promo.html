@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:400;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2)}
+@font-face{font-family:Hind;font-weight:600;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#04050f;font-family:Hind,Inter,system-ui,sans-serif;color:#fff;position:relative}
+.abs{position:absolute}
+#glow{inset:0;}
+#grid{inset:0;background-image:radial-gradient(#ffffff10 1.5px,transparent 1.5px);background-size:26px 26px;opacity:.0}
+#arc1,#arc2{width:1500px;height:1500px;border-radius:50%;border:5px solid #5b63ff;filter:blur(2px);opacity:0;box-shadow:0 0 60px #3a3fd4,inset 0 0 60px #3a3fd4}
+#t1{left:0;right:0;top:470px;text-align:center;font:600 76px Hind,Inter,sans-serif;letter-spacing:.5px;opacity:0}
+#t1 .g{background:linear-gradient(90deg,#7b83ff,#ff8a3d);-webkit-background-clip:text;color:transparent}
+#plane{width:70px;height:70px;opacity:0}
+#spark{width:120px;height:120px;left:900px;top:480px;opacity:0}
+#hi{left:0;right:0;top:330px;text-align:center;font:500 54px/1.35 Hind,Inter,sans-serif;color:#dfe2ff;opacity:0}
+#bar{left:460px;width:1000px;top:520px;height:110px;border-radius:60px;background:#12152e;border:2px solid #2a2f63;display:flex;align-items:center;padding:0 22px 0 40px;opacity:0;box-shadow:0 20px 60px #0008}
+#bar .plus{font:300 50px Inter,sans-serif;color:#9aa0d8;margin-right:24px}
+#typed{flex:1;font:500 38px Hind,Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden}
+#typed .ph{color:#6b71a8}
+#caret{display:inline-block;width:3px;height:40px;background:#ff8a3d;vertical-align:middle;margin-left:4px}
+#send{width:68px;height:68px;border-radius:50%;background:#3a3fd4;display:flex;align-items:center;justify-content:center;font:700 34px Inter,sans-serif}
+#ans{left:0;right:0;top:300px;display:flex;flex-direction:column;align-items:center;opacity:0}
+#ans .row{display:flex;gap:22px;align-items:center;font:600 46px/1.35 Hind,Inter,sans-serif}
+#ans .row img{width:58px;height:58px}
+#ans p{font:500 40px Hind,Inter,sans-serif;color:#b9bef0;margin-top:6px}
+#cards{display:flex;gap:34px;margin-top:60px}
+.card{width:290px;height:330px;border-radius:30px;background:linear-gradient(160deg,#1a1f4d,#0c0f26);border:2px solid #2f3575;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;opacity:0;box-shadow:0 20px 50px #0009}
+.card .ic{font-size:110px;line-height:1}
+.card b{font:700 32px Hind,Inter,sans-serif}
+.card span{font:600 24px Hind,Inter,sans-serif;color:#ff8a3d}
+#orb{left:860px;top:440px;width:200px;height:200px;opacity:0}
+#end{left:0;right:0;top:330px;display:flex;flex-direction:column;align-items:center;opacity:0}
+#end .wm{display:flex;align-items:center;gap:30px;font:400 120px Inter,system-ui,sans-serif;letter-spacing:-2px}
+#end .wm b{font-weight:800}
+#end .wm img{width:150px;height:150px;border-radius:36px}
+#end .tag{margin-top:34px;font:600 52px Hind,Inter,sans-serif;color:#dfe2ff}
+#end .tag em{font-style:normal;color:#ff8a3d}
+#end .pill{margin-top:46px;font:700 44px Hind,Inter,sans-serif;background:#ff8a3d;color:#fff;padding:18px 56px;border-radius:999px;box-shadow:0 0 50px #ff8a3d80}
+</style></head><body>
+<div id="glow" class="abs"></div>
+<div id="grid" class="abs"></div>
+<div id="arc1" class="abs"></div><div id="arc2" class="abs"></div>
+<div id="t1" class="abs">সব ব্যবসা <span class="g">শুরু হয়</span> <span id="t1b">একটা প্রশ্ন দিয়ে</span></div>
+<svg id="plane" class="abs" viewBox="0 0 24 24"><path d="M3 21 21 12 3 3v7l12 2-12 2z" fill="#fff"/></svg>
+<svg id="spark" class="abs" viewBox="0 0 100 100"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b83ff"/><stop offset=".55" stop-color="#3a3fd4"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0z" fill="url(#sg)"/></svg>
+<div id="hi" class="abs">আসসালামু আলাইকুম!<br>কী খুঁজছেন, বলুন।</div>
+<div id="bar" class="abs"><span class="plus">+</span><div id="typed"></div><div id="send">↑</div></div>
+<div id="ans" class="abs">
+  <div class="row"><svg viewBox="0 0 100 100" width="58" height="58"><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0z" fill="url(#sg)"/></svg><span id="ansT"></span></div>
+  <p id="ansP">অর্ডার করতে চাইলে নাম আর ঠিকানা দিন 😊</p>
+  <div id="cards">
+    <div class="card"><div class="ic">🔋</div><b>পাওয়ার ব্যাংক</b><span>২০০০০mAh</span></div>
+    <div class="card"><div class="ic">🎧</div><b>হেডফোন</b><span>ওয়্যারলেস</span></div>
+    <div class="card"><div class="ic">📶</div><b>রাউটার</b><span>ওয়াইফাই</span></div>
+    <div class="card"><div class="ic">⚡</div><b>চার্জার</b><span>ফাস্ট চার্জ</span></div>
+  </div>
+</div>
+<svg id="orb" class="abs" viewBox="0 0 100 100"><path d="M50 0C54 30 70 46 100 50 70 54 54 70 50 100 46 70 30 54 0 50 30 46 46 30 50 0z" fill="url(#sg)"/></svg>
+<div id="end" class="abs">
+  <div class="wm"><img src="../src/assets/logo-mark.svg"><span><b>cloud</b>commerce</span></div>
+  <div class="tag">AI চ্যাট সহকারী — <em>২৪/৭ বাংলায়</em> উত্তর দেয়</div>
+  <div class="pill">ইনবক্স করুন</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ramp=(t,a,b)=>cl((t-a)/(b-a));
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eo=x=>1-Math.pow(1-x,3);
+const win=(t,a,b,f=.4)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+function chars(s,n){return Array.from(s).slice(0,n).join('')}
+const Q='পাওয়ার ব্যাংক আছে? ছবি দেখান';
+const A='এই নিন আমাদের পাওয়ার ব্যাংক আর গ্যাজেট।';
+window.render=function(t){
+  // background glow drifts
+  const gx=20+40*ease(ramp(t,0,14)), gy=90-50*ease(ramp(t,0,14));
+  const warm=t<3?1-ramp(t,1.5,3):0;
+  $('glow').style.background=`radial-gradient(900px 700px at ${gx}% ${gy}%, rgba(58,63,212,${.55+.2*Math.sin(t)}),transparent 70%),radial-gradient(700px 600px at 0% 100%, rgba(255,138,61,${.45*warm}),transparent 70%),radial-gradient(1100px 600px at 50% 0%, rgba(27,31,110,.6),transparent 70%)`;
+  $('grid').style.opacity=.6*win(t,5.5,12.5,.8);
+  // scene 1: headline
+  const s1=win(t,0.2,3.6,.5);
+  $('t1').style.opacity=s1; $('t1').style.transform=`translateY(${(1-eo(ramp(t,.2,1)))*30}px)`;
+  $('t1b').style.opacity=ramp(t,1.3,1.8); 
+  const p=ease(ramp(t,.2,2.2));
+  $('plane').style.opacity=win(t,.2,2.6,.3);
+  $('plane').style.left=(1500-500*p)+'px'; $('plane').style.top=(180+420*p)+'px';
+  $('plane').style.transform=`rotate(${-30+60*p}deg)`;
+  // arcs sweep
+  const a=win(t,3.2,5.4,.4), ap=ease(ramp(t,3.2,5.4));
+  $('arc1').style.opacity=.8*a; $('arc2').style.opacity=.8*a;
+  $('arc1').style.left=(-1400+400*ap)+'px'; $('arc1').style.top='-210px';
+  $('arc2').style.left=(1820-400*ap)+'px'; $('arc2').style.top='-210px';
+  // spark falls into bar
+  const sp=ramp(t,3.3,4.6);
+  $('spark').style.opacity=win(t,3.3,5.0,.3);
+  $('spark').style.top=(200+330*ease(sp))+'px';
+  $('spark').style.transform=`rotate(${sp*360}deg) scale(${1-.5*sp},${1+0.6*Math.sin(sp*Math.PI)})`;
+  // scene 2: greeting + typing
+  const s2=win(t,4.3,8.4,.5);
+  $('hi').style.opacity=s2; $('hi').style.transform=`translateY(${(1-eo(ramp(t,4.3,5)))*20}px)`;
+  $('bar').style.opacity=s2; $('bar').style.transform=`scaleX(${.6+.4*eo(ramp(t,4.2,4.9))})`;
+  const n=Math.floor(Array.from(Q).length*ramp(t,5.2,7.3));
+  $('typed').innerHTML=n?chars(Q,n)+'<span id="caret"></span>':'<span class="ph">আপনার প্রশ্ন লিখুন…</span>';
+  const press=win(t,7.6,8.1,.2);
+  $('send').style.transform=`scale(${1+.25*press})`; $('send').style.background=press>0?'#ff8a3d':'#3a3fd4';
+  // scene 3: answer
+  const s3=win(t,8.4,12.1,.4);
+  $('ans').style.opacity=s3;
+  $('ansT').textContent=chars(A,Math.floor(Array.from(A).length*ramp(t,8.5,9.6)));
+  $('ansP').style.opacity=ramp(t,9.6,10);
+  document.querySelectorAll('.card').forEach((c,i)=>{const k=eo(ramp(t,9.7+i*.18,10.3+i*.18));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*60}px) scale(${.9+.1*k})`;});
+  // orb
+  const o=win(t,12.0,13.2,.3), op=ramp(t,12,13.2);
+  $('orb').style.opacity=o; $('orb').style.transform=`rotate(${op*200}deg) scale(${.4+1.2*Math.sin(op*Math.PI)})`;
+  $('orb').style.filter=`blur(${6*(1-o)}px) drop-shadow(0 0 40px #5b63ff)`;
+  // end card
+  const e=ramp(t,12.9,13.6);
+  $('end').style.opacity=e; $('end').style.transform=`scale(${.92+.08*eo(e)})`;
+};
+window.render(0);
+</script>
+</body></html>
