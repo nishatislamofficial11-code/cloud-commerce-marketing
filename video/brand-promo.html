@@ -1,0 +1,295 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:400;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2)}
+@font-face{font-family:Hind;font-weight:600;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1920px;height:1080px;overflow:hidden;background:#02030a;font-family:Hind,Inter,system-ui,sans-serif;color:#fff;position:relative}
+.a{position:absolute}
+.full{left:0;top:0;width:1920px;height:1080px}
+#grid{background-image:radial-gradient(#8fa0ff26 1.6px,transparent 1.7px);background-size:22px 22px;opacity:0}
+#vig{background:radial-gradient(1350px 850px at 50% 50%,transparent 55%,#000d 100%)}
+#flash{background:radial-gradient(1000px 650px at 50% 52%,#fff,#f1f3ff 55%,#d9e0ff);opacity:0}
+#cam{transform-origin:960px 540px}
+.star{width:200px;height:200px;margin:-100px 0 0 -100px;clip-path:path('M100 0C108 58 142 92 200 100C142 108 108 142 100 200C92 142 58 108 0 100C58 92 92 58 100 0Z')}
+.sw{width:0;height:0;perspective:700px}
+.w{display:inline-block;will-change:transform,filter,opacity}
+.g{background:linear-gradient(90deg,#7b83ff,#b37bff 50%,#ff8a3d);-webkit-background-clip:text;color:transparent}
+#l1{top:500px;white-space:nowrap;font:600 80px Hind,Inter,sans-serif}
+#l1 .w{margin-right:24px}
+.ring{width:1700px;height:1700px;border-radius:50%;border:7px solid #4a56ff;box-shadow:0 0 50px #3a3fd4,inset 0 0 50px #3a3fd4;opacity:0}
+.ttl{display:flex;align-items:center;gap:22px;font:700 76px Inter,system-ui,sans-serif;letter-spacing:-1px;white-space:nowrap}
+.ttl img{width:84px;height:84px;border-radius:20px}
+.sub{font:500 40px Hind,Inter,sans-serif;color:#cdd2ff;white-space:nowrap}
+.chip{padding:16px 26px;border-radius:999px;background:#12163acc;border:2px solid #343c8a;font:600 32px Hind,Inter,sans-serif;white-space:nowrap;box-shadow:0 14px 40px #0008;display:flex;gap:12px;align-items:center}
+.chip i{font-style:normal}
+/* store mockup */
+#mock{left:470px;top:345px;width:980px;height:560px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 40px 90px #000c;color:#1b1f3b;transform-origin:50% 50%}
+#mock .bar{height:52px;background:#eef0f7;display:flex;align-items:center;gap:10px;padding:0 20px}
+#mock .dot{width:14px;height:14px;border-radius:50%}
+#mock .url{margin-left:18px;flex:1;height:32px;border-radius:16px;background:#fff;font:500 19px Inter,sans-serif;color:#555b7a;display:flex;align-items:center;padding:0 16px}
+#mock .hd{height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font:700 30px Hind,Inter,sans-serif}
+#mock .nav{display:flex;gap:26px;font:600 21px Hind,Inter,sans-serif;color:#5b6080}
+#hero{margin:0 30px;height:120px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;color:#fff;font:700 38px Hind,Inter,sans-serif}
+#hero span{font:700 21px Hind,Inter,sans-serif;background:#fff;padding:10px 22px;border-radius:999px}
+#prods{display:flex;gap:20px;padding:20px 30px}
+.pd{flex:1;border:2px solid #eceef6;border-radius:16px;overflow:hidden}
+.pd img{width:100%;height:150px;object-fit:cover;display:block}
+.pd b{display:block;font:600 18px Hind,Inter,sans-serif;padding:8px 12px 0}
+.pd u{display:block;text-decoration:none;margin:8px 12px 12px;text-align:center;font:700 17px Hind,Inter,sans-serif;color:#fff;border-radius:10px;padding:7px}
+#toast{right:22px;top:72px;background:#111633;color:#fff;font:600 22px Hind,Inter,sans-serif;padding:14px 20px;border-radius:14px;box-shadow:0 14px 30px #0006;opacity:0}
+/* pay */
+#paycard{left:1080px;top:300px;width:470px;height:520px;border-radius:34px;background:#fff;color:#1b1f3b;box-shadow:0 40px 90px #000c;padding:34px;display:flex;flex-direction:column;align-items:center}
+#paycard .shop{font:600 26px Hind,Inter,sans-serif;color:#6b7090}
+#paycard .amt{font:800 74px Inter,sans-serif;margin:8px 0 18px}
+#paycard .ms{display:flex;gap:12px}
+#paycard .m{font:700 22px Hind,Inter,sans-serif;padding:10px 18px;border-radius:12px;border:2px solid #e6e8f2}
+#pst{margin-top:28px;width:100%;height:150px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:700 30px Hind,Inter,sans-serif}
+#pst small{font:500 21px Inter,Hind,sans-serif;opacity:.8}
+/* chat */
+#chatbox{left:600px;top:300px;width:820px;height:600px;border-radius:30px;background:#0d1230ee;border:2px solid #2a3170;box-shadow:0 40px 90px #000c;overflow:hidden}
+#chatbox .top{height:76px;display:flex;align-items:center;gap:16px;padding:0 26px;border-bottom:2px solid #1f2558;font:600 28px Hind,Inter,sans-serif}
+#chatbox .top img{width:46px;height:46px;border-radius:12px}
+#chatbox .top em{font-style:normal;font:500 20px Hind,Inter,sans-serif;color:#5eead4;margin-left:auto}
+.bub{max-width:640px;padding:16px 22px;border-radius:24px;font:500 30px/1.4 Hind,Inter,sans-serif;white-space:nowrap}
+#b1{right:26px;top:110px;background:#3a3fd4;border-bottom-right-radius:6px}
+#b2{left:26px;top:210px;background:#1d2350;border-bottom-left-radius:6px;min-width:120px;min-height:70px}
+#b2 .row{display:flex;gap:12px;margin-top:14px;height:0;overflow:visible}
+.pc{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:18px;overflow:hidden;box-shadow:0 16px 36px #000a;border:2px solid #ffffff2a;background:#fff}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.typing{display:inline-flex;gap:8px}.typing i{width:12px;height:12px;border-radius:50%;background:#aab0e8;display:block}
+/* finale */
+#wm{top:400px;display:flex;justify-content:center;align-items:center;gap:30px;font:400 124px Inter,system-ui,sans-serif;letter-spacing:-2px;width:1920px;left:0}
+#wm b{font-weight:800}
+#wm img{width:144px;height:144px;border-radius:34px}
+#prow{left:0;width:1920px;top:610px;display:flex;justify-content:center;gap:28px}
+.pp{display:flex;align-items:center;gap:16px;padding:14px 28px 14px 14px;border-radius:999px;background:#12163acc;border:2px solid #343c8a;font:700 34px Inter,sans-serif}
+.pp img{width:60px;height:60px;border-radius:16px}
+#tag{left:0;width:1920px;top:740px;text-align:center;font:600 44px Hind,Inter,sans-serif;color:#d9ddff}
+#tag em{font-style:normal;color:#ff8a3d}
+.rip{width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:4px solid #fff;opacity:0}
+</style></head><body>
+<div id="bg" class="a full"></div><div id="grid" class="a full"></div>
+<div id="cam" class="a full">
+ <!-- A: intro -->
+ <div id="sA" class="a full"><div id="l1" class="a"><span class="w g">আপনার</span><span class="w">পুরো</span><span class="w">ব্যবসা,</span><span class="w">এক</span><span class="w g">জায়গায়</span></div></div>
+ <!-- B: Cloud Commerce -->
+ <div id="sB" class="a full">
+  <div id="ringL" class="a ring"></div><div id="ringR" class="a ring"></div>
+  <div id="tB" class="a ttl" style="left:0;width:1920px;justify-content:center;top:130px"><img src="img/cc-logo.svg"><span class="w" id="tBn"><b>Cloud</b> Commerce</span></div>
+  <div id="sBt" class="a sub" style="left:0;width:1920px;text-align:center;top:238px"><span class="w">নিজের</span> <span class="w">ব্র্যান্ডের</span> <span class="w">অনলাইন</span> <span class="w">দোকান</span></div>
+  <div id="mock" class="a">
+   <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><div class="url">🔒 yourshop.com</div></div>
+   <div class="hd"><span id="shopn">আপনার দোকান</span><div class="nav"><span>হোম</span><span>শপ</span><span>অফার</span><span>🛒</span></div></div>
+   <div id="hero"><div id="herot">নতুন কালেকশন এসেছে</div><span id="herob">এখনই কিনুন</span></div>
+   <div id="prods">
+    <div class="pd"><img src="img/p1.jpg"><b>পাওয়ার ব্যাংক</b><u class="ob">অর্ডার করুন</u></div>
+    <div class="pd"><img src="img/p2.jpg"><b>পাওয়ার ব্যাংক</b><u class="ob">অর্ডার করুন</u></div>
+    <div class="pd"><img src="img/p3.jpg"><b>পাওয়ার ব্যাংক</b><u class="ob">অর্ডার করুন</u></div>
+    <div class="pd"><img src="img/p4.jpg"><b>মিনি UPS</b><u class="ob">অর্ডার করুন</u></div>
+   </div>
+   <div id="toast" class="a">✅ নতুন অর্ডার এসেছে!</div>
+  </div>
+  <div id="cB0" class="a chip" style="left:120px;top:440px"><i>🎨</i>সুন্দর থিম</div>
+  <div id="cB1" class="a chip" style="left:1500px;top:430px"><i>🚚</i>এক ক্লিকে কুরিয়ার</div>
+  <div id="cB2" class="a chip" style="left:150px;top:660px"><i>📩</i>অর্ডার SMS</div>
+  <div id="cB3" class="a chip" style="left:1530px;top:670px"><i>🛡️</i>ফ্রড চেক</div>
+ </div>
+ <!-- C: Cloud Pay -->
+ <div id="sC" class="a full">
+  <div id="tC" class="a ttl" style="left:330px;top:350px"><img src="img/pay-logo.svg"><span><b>Cloud</b> Pay</span></div>
+  <div class="a sub" id="sCt" style="left:330px;top:470px;line-height:1.45">নিজের নম্বরেই পেমেন্ট নিন,<br><span style="color:#ff8a3d">কনফার্ম হবে নিজে থেকে</span></div>
+  <div id="paycard" class="a"><div class="shop">মায়া শপ</div><div class="amt">৳১,২৫০</div>
+   <div class="ms"><span class="m" style="color:#e2136e">বিকাশ</span><span class="m" style="color:#f6921e">নগদ</span><span class="m" style="color:#8c3494">রকেট</span></div>
+   <div id="pst"></div></div>
+ </div>
+ <!-- D: Cloud Chat -->
+ <div id="sD" class="a full">
+  <div id="tD" class="a ttl" style="left:0;width:1920px;justify-content:center;top:120px"><img src="img/chat-logo.svg"><span><b>Cloud</b> Chat</span></div>
+  <div id="sDt" class="a sub" style="left:0;width:1920px;text-align:center;top:224px">AI সহকারী — <span style="color:#5eead4">২৪/৭ বাংলায় উত্তর দেয়</span></div>
+  <div id="chatbox" class="a">
+   <div class="top"><img src="img/chat-logo.svg">Messenger · WhatsApp<em>● AI অনলাইন</em></div>
+   <div id="b1" class="a bub">ভাই, পাওয়ার ব্যাংকের দাম কত? 🙂</div>
+   <div id="b2" class="a bub"><div id="b2t"></div><div class="row" id="b2row"></div></div>
+  </div>
+  <div id="cD0" class="a chip" style="left:150px;top:420px"><i>🎤</i>ভয়েস মেসেজ বোঝে</div>
+  <div id="cD1" class="a chip" style="left:190px;top:560px"><i>🖼️</i>ছবি দেখায়</div>
+  <div id="cD2" class="a chip" style="left:160px;top:700px"><i>🛒</i>অর্ডার নেয়</div>
+  <div class="a pc" id="pc0"><img src="img/p1.jpg"></div><div class="a pc" id="pc1"><img src="img/p2.jpg"></div>
+  <div class="a pc" id="pc2"><img src="img/p3.jpg"></div><div class="a pc" id="pc3"><img src="img/p4.jpg"></div>
+ </div>
+ <!-- E: finale -->
+ <div id="sE" class="a full">
+  <div id="wm" class="a"><img id="wmi" src="img/cc-logo.svg"><span class="w" id="wmt"><b>cloud</b>commerce</span></div>
+  <div id="prow" class="a"><div class="pp" id="pp0"><img src="img/cc-logo.svg">Commerce</div><div class="pp" id="pp1"><img src="img/pay-logo.svg">Pay</div><div class="pp" id="pp2"><img src="img/chat-logo.svg">Chat</div></div>
+  <div id="tag" class="a">সব এক জায়গায় · <em>৩০ দিন ফ্রি</em> চালিয়ে দেখুন</div>
+ </div>
+ <div id="sw" class="a sw"><div id="star" class="star"></div></div>
+ <div id="rip" class="a rip"></div>
+ <svg id="cur" class="a" width="54" height="54" viewBox="0 0 24 24" style="margin:-3px 0 0 -3px;filter:drop-shadow(0 4px 8px #0008)"><path d="M3 2l17 9-8 2-3 8z" fill="#fff" stroke="#c9d0ff" stroke-width=".6"/></svg>
+</div>
+<div id="flash" class="a full"></div><div id="vig" class="a full"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const R=(t,a,b)=>cl((t-a)/(b-a));
+const ss=x=>x*x*(3-2*x);                       // smoothstep
+const sm=x=>x*x*x*(x*(x*6-15)+10);             // smootherstep
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5);
+const ei=x=>x*x*x, ei4=x=>x*x*x*x;
+const L=(a,b,x)=>a+(b-a)*x;
+// smooth spline (monotone-ish Catmull-Rom with time-aware tangents, zero velocity at ends)
+function SP(t,k){const n=k.length;if(t<=k[0][0])return k[0][1];if(t>=k[n-1][0])return k[n-1][1];
+ let i=1;while(t>k[i][0])i++;const [t0,v0]=k[i-1],[t1,v1]=k[i];
+ const m=j=>{if(j<=0||j>=n-1)return 0;const [ta,va]=k[j-1],[tb,vb]=k[j+1];if(k[j][1]===va||k[j][1]===vb)return 0;return (vb-va)/(tb-ta);};
+ const h=t1-t0,u=(t-t0)/h,u2=u*u,u3=u2*u;
+ return (2*u3-3*u2+1)*v0+(u3-2*u2+u)*h*m(i-1)+(-2*u3+3*u2)*v1+(u3-u2)*h*m(i);}
+const seg=new Intl.Segmenter('bn',{granularity:'grapheme'});
+const G=s=>Array.from(seg.segment(s),x=>x.segment);
+function typeTo(el,s,p){const g=G(s);const n=Math.round(g.length*p);const k=p<1?Math.min(4,n):0;
+ el.innerHTML=g.slice(0,n-k).join('')+(k?'<span class="g">'+g.slice(n-k,n).join('')+'</span>':'');}
+function bi(el,t,t0,d=.42,dx=30,dy=0,bl=16){const x=eo5(R(t,t0,t0+d));el.style.opacity=x;el.style.filter=x<1?`blur(${(1-x)*bl}px)`:'none';el.style.transform=`translate(${(1-x)*dx}px,${(1-x)*dy}px) scale(${.94+.06*x})`;return x;}
+function pop(el,t,t0,d=.38){const x=R(t,t0,t0+d);const e=x<1?1-Math.pow(1-x,3)*Math.cos(x*4.5):1;el.style.opacity=ss(cl(x*2.5));el.style.transform=`scale(${.4+.6*e})`;el.style.filter=x<.6?`blur(${(1-x/.6)*10}px)`:'none';return x;}
+const words=[...document.querySelectorAll('#l1 .w')];const wt=[0.06,0.34,0.60,1.56,1.80];
+let ww=null;function measure(){ww=words.map(w=>w.getBoundingClientRect().width+24);}
+const subB=[...document.querySelectorAll('#sBt .w')];
+const B2='এই যে আমাদের পাওয়ার ব্যাংক 👇 অর্ডার করবেন?';
+window.render=function(t){
+ if(!ww)measure();
+ // ===== scene visibility =====
+ const vA=1-R(t,2.38,2.41);
+ const vB=R(t,2.39,2.42)*(1-R(t,4.62,4.80));
+ const vC=R(t,4.72,4.86)*(1-R(t,5.67,5.69));
+ const vD=R(t,5.69,5.70)*(1-R(t,8.80,8.98));
+ const vE=R(t,8.78,8.95);
+ // ===== background =====
+ const gx=SP(t,[[0,-12],[2.4,14]]),gy=SP(t,[[0,8],[2.4,34]]);
+ let bg=`radial-gradient(1100px 900px at ${gx}% ${gy}%, rgba(255,138,61,${.6*vA}), transparent 60%),radial-gradient(1500px 1100px at ${gx+20}% ${gy+26}%, rgba(58,63,212,${.9*vA}), transparent 62%)`;
+ const bx=SP(t,[[2.4,28],[4.8,72]]);
+ bg+=`,radial-gradient(1000px 760px at ${bx}% 55%, rgba(40,70,220,${.7*vB}),transparent 70%),radial-gradient(800px 600px at ${100-bx}% 95%, rgba(255,138,61,${.22*vB}),transparent 70%)`;
+ bg+=`,radial-gradient(1100px 800px at 70% 50%, rgba(79,70,229,${.75*vC}),transparent 70%),radial-gradient(700px 600px at 15% 30%, rgba(16,185,129,${.25*vC}),transparent 70%)`;
+ bg+=`,radial-gradient(1500px 440px at 50% -6%, rgba(50,80,210,${.8*vD}),transparent 75%),radial-gradient(800px 600px at 10% 90%, rgba(15,118,110,${.35*vD}),transparent 70%)`;
+ const band=SP(t,[[8.8,-22],[11.2,8]]);
+ bg+=`,linear-gradient(155deg, transparent ${40+band}%, rgba(45,70,200,${.6*vE}) ${54+band}%, transparent ${72+band}%)`;
+ $('bg').style.background=bg;
+ $('grid').style.opacity=.55*Math.max(vD*.8,vE);
+ // ===== camera (smooth splines) =====
+ let cs,cx,cy,cr;
+ if(t<2.41){cs=SP(t,[[0,1],[1.95,1.075]])+ei4(R(t,1.95,2.40))*1.3; cx=-ei4(R(t,1.95,2.40))*((ww?0:0)); cy=0; cr=-ei(R(t,2.0,2.4))*3;}
+ else if(t<4.86){cs=SP(t,[[2.40,1.5],[2.95,1.0],[4.2,1.03],[4.62,1.08]]);
+   cx=SP(t,[[2.40,0],[3.42,0],[3.78,-70],[4.25,-85]])+ei(R(t,4.25,4.78))*-2300;
+   cy=SP(t,[[2.40,0],[3.42,0],[3.78,-35],[4.25,-40]]); cr=SP(t,[[2.4,2],[3,0]]);}
+ else if(t<5.69){cs=SP(t,[[4.86,1.12],[5.25,1.0],[5.69,1.03]]); cx=(1-eo5(R(t,4.74,5.05)))*1500; cy=0; cr=0;}
+ else if(t<8.9){cs=SP(t,[[5.69,1.1],[6.3,1.0],[8.9,1.05]]); cx=SP(t,[[5.69,0],[8.9,-30]]); cy=0; cr=0;}
+ else{cs=SP(t,[[8.9,1.14],[10.0,1.0],[11.2,.985]]);cx=0;cy=0;cr=0;}
+ // for intro push: zoom toward star at end of line
+ let ox=960,oy=540;
+ if(t<2.41&&ww){let vis=0;words.forEach((w,i)=>vis+=ww[i]*ss(R(t,wt[i]-.04,wt[i]+.32)));const le=960+vis/2+40;ox=L(960,le,sm(R(t,1.9,2.4)));}
+ $('cam').style.transformOrigin=`${ox}px ${oy}px`;
+ $('cam').style.transform=`translate(${cx}px,${cy}px) scale(${cs}) rotate(${cr}deg)`;
+ // ===== A =====
+ $('sA').style.opacity=vA;
+ let vis=0;words.forEach((w,i)=>{bi(w,t,wt[i],.40,34);vis+=ww[i]*ss(R(t,wt[i]-.04,wt[i]+.32));});
+ const lx=960-vis/2;$('l1').style.left=lx+'px';const lineEnd=lx+vis+30;
+ // ===== B =====
+ $('sB').style.opacity=vB;
+ const rp=sm(R(t,2.4,3.5));
+ $('ringL').style.left=(-1650+L(320,0,rp))+'px';$('ringL').style.top='-310px';
+ $('ringR').style.left=(1870-L(320,0,rp))+'px';$('ringR').style.top='-310px';
+ const ro=R(t,2.4,2.5)*(1-R(t,3.0,3.5));$('ringL').style.opacity=ro;$('ringR').style.opacity=ro;
+ bi($('tB'),t,2.66,.45,0,20);
+ subB.forEach((w,i)=>bi(w,t,3.0+i*.06,.4,20));
+ const mk=eo5(R(t,2.42,2.95));
+ $('mock').style.opacity=ss(R(t,2.42,2.62));$('mock').style.filter=mk<1?`blur(${(1-mk)*14}px)`:'none';
+ $('mock').style.transform=`perspective(1400px) rotateX(${(1-mk)*28}deg) scale(${.55+.45*mk})`;
+ const th=ss(R(t,3.30,3.45));   // theme switch at click
+ const acc=th<.5?'#3a3fd4':'#e11d48';
+ $('hero').style.background=`linear-gradient(110deg, ${th<.5?'#3a3fd4':'#be123c'}, ${th<.5?'#7b83ff':'#fb7185'})`;
+ $('herot').textContent=th<.5?'নতুন কালেকশন এসেছে':'ঈদ ফ্যাশন সেল';
+ $('hero').style.opacity=.35+.65*Math.abs(1-2*th);
+ $('herob').style.color=acc;$('shopn').style.color=acc;
+ document.querySelectorAll('.ob').forEach(b=>b.style.background=acc);
+ const ts=R(t,3.62,3.95);$('toast').style.opacity=ss(cl(ts*3))*(1-R(t,4.35,4.5));$('toast').style.transform=`translateY(${(1-eo5(ts))*-20}px)`;
+ [3.29,3.58,3.87,4.15].forEach((c,i)=>pop($('cB'+i),t,c-.06));
+ // ===== C =====
+ $('sC').style.opacity=vC;
+ bi($('tC'),t,4.86,.38,-40);bi($('sCt'),t,4.98,.38,-30);
+ const pc=eo5(R(t,4.80,5.10));$('paycard').style.transform=`perspective(1200px) rotateY(${(1-pc)*-35}deg) scale(${.8+.2*pc})`;
+ const ok=t>5.18;
+ $('pst').style.background=ok?'#dcfce7':'#f1f3fa';$('pst').style.color=ok?'#15803d':'#5b6080';
+ $('pst').innerHTML=ok?`<div style="transform:scale(${.6+.4*eo5(R(t,5.18,5.4))})">✓ পেমেন্ট সফল</div><small>অটো কনফার্ম · TrxID BK7Q2M9X</small>`:`<div>⏳ পেমেন্টের অপেক্ষা…</div><small>SMS মিলিয়ে দেখা হচ্ছে</small>`;
+ // ===== D =====
+ $('sD').style.opacity=vD;
+ bi($('tD'),t,6.12,.42,0,20);bi($('sDt'),t,6.30,.42,0,16);
+ const cb=eo5(R(t,5.95,6.4));$('chatbox').style.opacity=ss(R(t,5.95,6.15));$('chatbox').style.transform=`translateY(${(1-cb)*60}px) scale(${.92+.08*cb})`;$('chatbox').style.filter=cb<1?`blur(${(1-cb)*10}px)`:'none';
+ bi($('b1'),t,6.2,.35,30,10);
+ const b2=bi($('b2'),t,6.55,.3,-30,10);
+ if(t<6.85){$('b2t').innerHTML=`<span class="typing">${[0,1,2].map(i=>`<i style="opacity:${.35+.65*Math.abs(Math.sin(t*7+i))}"></i>`).join('')}</span>`;}
+ else typeTo($('b2t'),B2,R(t,6.85,7.55));
+ [7.0,7.29,7.58].forEach((c,i)=>pop($('cD'+i),t,c-.06));
+ for(let i=0;i<4;i++){const c=$('pc'+i);
+  const ap=eo5(R(t,6.35+i*.08,6.8+i*.08));
+  const sx=1520+i*44+SP(t,[[6.3,0],[7.85,90]]),sy=420+i*40+SP(t,[[6.3,0],[7.85,40]]);
+  const fx=600+26+22+75+i*162, fy=300+210+16+44+14+75+4;
+  const m=sm(R(t,7.86+i*.05,8.16+i*.05));
+  c.style.left=L(sx,fx,m)+'px';c.style.top=L(sy,fy,m)+'px';c.style.opacity=ap;c.style.zIndex=10-i;
+  c.style.filter=ap<1?`blur(${(1-ap)*10}px)`:'none';
+  c.style.transform=`perspective(900px) rotateY(${L(-40,0,m)}deg) rotateZ(${L(-8+i*4,0,m)}deg) scale(${L(.85,.92,m)*(.6+.4*ap)})`;}
+ $('b2').style.paddingBottom=(t>7.8? L(16,190,sm(R(t,7.8,8.1))):16)+'px';
+ // ===== E =====
+ $('sE').style.opacity=vE;
+ bi($('wmt'),t,9.66,.45,50);
+ const ip=eo5(R(t,9.62,10.0));$('wmi').style.opacity=ss(cl(ip*2));$('wmi').style.transform=`scale(${.5+.5*ip}) rotate(${(1-ip)*-40}deg)`;$('wmi').style.filter=ip<1?`blur(${(1-ip)*12}px)`:'none';
+ [10.0,10.15,10.30].forEach((c,i)=>pop($('pp'+i),t,c-.04,.42));
+ bi($('tag'),t,10.42,.45,0,14);
+ // ===== star =====
+ let sx,sy,sc,so=1,rx,ry,rz,stx=1,sty=1,dot=false;
+ if(t<2.41){
+  sx=SP(t,[[0.95,1330],[1.25,1180],[1.5,1060],[1.78,lineEnd],[2.4,lineEnd]]);
+  sy=SP(t,[[0.95,230],[1.25,320],[1.5,450],[1.78,535],[2.4,535]]);
+  sc=SP(t,[[0.95,.05],[1.3,.38],[1.55,.55],[1.8,.3],[2.4,.34]]);
+  so=ss(R(t,.95,1.08)); rx=t*240; ry=t*170; rz=t*110;
+ } else if(t<4.86){
+  sx=SP(t,[[2.40,960],[2.75,960],[3.15,1450],[3.4,1440],[3.75,1100],[4.25,1150]])+ei(R(t,4.25,4.7))*1800;
+  sy=SP(t,[[2.40,540],[2.75,300],[3.15,330],[3.4,560],[3.75,700],[4.25,690]]);
+  sc=SP(t,[[2.40,3.2],[2.75,.34],[4.25,.36]]); so=1;
+  rx=Math.sin(t*3)*30; ry=t*160; rz=Math.sin(t*2)*25;
+  if(t>4.25){stx=1+2.6*ei(R(t,4.25,4.65));sty=1-.45*R(t,4.25,4.5);}
+ } else if(t<5.69){
+  sx=SP(t,[[4.86,1600],[5.1,1320],[5.69,1310]]); sy=SP(t,[[4.86,250],[5.1,330],[5.69,320]]);
+  sc=SP(t,[[4.86,.3],[5.1,.3],[5.69,.3]]); rx=0; ry=t*200; rz=0; so=ss(R(t,4.86,4.95))*(1-R(t,5.6,5.68));
+ } else if(t<8.86){
+  dot=t<5.92; const mo=sm(R(t,5.82,6.02));
+  sx=SP(t,[[5.70,960],[5.98,960],[6.25,560],[8.86,560]]); sy=SP(t,[[5.70,540],[5.98,540],[6.25,160],[8.86,160]]);
+  sc=t<5.92?SP(t,[[5.70,0],[5.8,.16],[5.92,.12]]):SP(t,[[5.92,.12],[6.1,.36],[6.4,.26],[8.86,.26]]);
+  rx=0; ry=L(0,360,sm(R(t,5.92,6.3))); rz=t*20; so=1;
+ } else {
+  sx=SP(t,[[8.86,2150],[9.12,1560],[9.4,1150],[9.62,960]]); sy=SP(t,[[8.86,-300],[9.12,230],[9.4,450],[9.62,520]]);
+  sc=SP(t,[[8.86,7],[9.12,1.9],[9.4,1.0],[9.62,.6],[9.95,.17]]);
+  rx=SP(t,[[8.86,22],[9.9,0]]); ry=SP(t,[[8.86,-30],[9.9,0]]); rz=SP(t,[[8.86,0],[9.95,300]]); so=1;
+  const r=$('wmi').getBoundingClientRect();const fx=(r.right-cx-960)/cs+960, fy=(r.top-cy-540)/cs+540;
+  const m=sm(R(t,9.62,9.98)); sx=L(sx,fx,m); sy=L(sy,fy,m);
+ }
+ const st=$('star');
+ if(dot){st.style.clipPath='circle(50% at 50% 50%)';st.style.background='#4a56ff';}
+ else{st.style.clipPath='';st.style.background=`conic-gradient(from ${t*110}deg, #3a3fd4, #6f7bff, #ff8a3d, #ffc07a, #b37bff, #3a3fd4)`;}
+ $('sw').style.left=sx+'px';$('sw').style.top=sy+'px';$('sw').style.opacity=so;
+ st.style.transform=`scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${stx},${sty})`;
+ st.style.filter=`drop-shadow(0 0 ${10+sc*8}px #7b83ffbb)`;
+ // ===== cursor (the arrow that drives the changes) =====
+ const cu=$('cur');
+ const cpath=[[0.25,1380,150],[0.9,1470,330],[1.4,1150,660],[1.85,1000,650],[2.35,1060,600],
+   [2.6,1250,900],[3.0,1180,760],[3.27,1180,470],[3.42,1185,472],[3.62,1050,640],[3.85,1300,760],[4.2,1380,720],
+   [4.9,1500,830],[5.1,1330,640],[5.4,1340,700]];
+ const cxp=SP(t,cpath.map(p=>[p[0],p[1]])),cyp=SP(t,cpath.map(p=>[p[0],p[2]]));
+ const co=ss(R(t,.25,.4))*(1-R(t,4.4,4.55))+ss(R(t,4.95,5.05))*(1-R(t,5.55,5.66));
+ cu.style.opacity=cl(co);cu.style.left=cxp+'px';cu.style.top=cyp+'px';
+ const click=[3.30,3.62,5.12].map(c=>Math.max(0,1-Math.abs(t-c)/.06)).reduce((a,b)=>Math.max(a,b),0);
+ cu.style.transform=`scale(${1-.18*click}) rotate(${SP(t,cpath.map((p,i)=>[p[0],[-12,30,-20,6,0,10,-8,0,0,12,-6,0,8,-4,0][i]]))}deg)`;
+ // click ripple
+ let rp2=0,rx2=0,ry2=0;[3.30,3.62,5.12].forEach(c=>{const x=R(t,c,c+.4);if(x>0&&x<1){rp2=x;rx2=SP(c,cpath.map(p=>[p[0],p[1]]));ry2=SP(c,cpath.map(p=>[p[0],p[2]]));}});
+ $('rip').style.left=rx2+'px';$('rip').style.top=ry2+'px';$('rip').style.opacity=rp2>0?(1-rp2)*.9:0;$('rip').style.transform=`scale(${.3+1.4*eo(rp2)})`;
+ // ===== flash =====
+ $('flash').style.opacity=t<2.6?Math.max(ei(R(t,2.30,2.40))*.97,(1-eo(R(t,2.40,2.58)))*(t>=2.40?.97:0)):0;
+};
+document.fonts.ready.then(()=>{measure();window.render(0);});
+</script></body></html>
