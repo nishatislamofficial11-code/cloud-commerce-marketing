@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:500;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-500-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1080px;overflow:hidden;color:#fff;font-family:Hind,Inter,system-ui,sans-serif;
+ background:radial-gradient(640px 520px at 0% 0%,#ff8a3d26,transparent 70%),radial-gradient(700px 560px at 100% 100%,#3a3fd480,transparent 70%),#151955}
+.top{position:absolute;left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:14px;font:400 30px Inter,system-ui,sans-serif}.brand b{font-weight:700}
+.brand img{width:54px;height:54px;border-radius:14px}
+.pill{font:700 22px Hind,Inter,sans-serif;background:#ff8a3d;color:#151955;padding:8px 20px;border-radius:999px}
+h1{position:absolute;left:64px;right:64px;top:140px;font:900 58px/1.2 NotoB,Hind,Inter,sans-serif}
+h1 span{color:#ff8a3d}
+.sub{position:absolute;left:64px;right:64px;top:292px;font:500 28px/1.4 Hind,Inter,sans-serif;color:#cfd2ff}
+.card{position:absolute;left:64px;top:372px;width:470px;background:#fff;color:#151955;border-radius:28px;padding:26px 28px;box-shadow:0 20px 60px #0006}
+.card h3{font:800 28px Hind,Inter,sans-serif}
+.lab{font:700 20px Hind,Inter,sans-serif;color:#6b6fa8;margin:16px 0 8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.c{font:700 22px Inter,Hind,sans-serif;border:2px solid #d6d8f5;border-radius:14px;padding:7px 16px}
+.c.on{border-color:#3a3fd4;background:#3a3fd4;color:#fff}
+.c.off{color:#b4b6d6;text-decoration:line-through}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #d6d8f5}
+.sw.on{box-shadow:0 0 0 3px #3a3fd4}
+.price{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:2px dashed #e3e4f7}
+.price b{font:800 34px Hind,Inter,sans-serif;color:#e8590c}
+.price i{font:700 20px Hind,Inter,sans-serif;font-style:normal;background:#dcfce7;color:#15803d;padding:6px 14px;border-radius:999px}
+.list{position:absolute;left:566px;right:64px;top:372px;display:grid;gap:14px}
+.it{display:flex;gap:16px;align-items:center;background:#ffffff12;border:2px solid #ffffff1f;border-radius:22px;padding:16px 18px}
+.ic{flex:none;width:58px;height:58px;border-radius:16px;background:#ff8a3d;display:flex;align-items:center;justify-content:center;font-size:30px}
+.it b{display:block;font:800 25px Hind,Inter,sans-serif}
+.it p{font:500 20px Hind,Inter,sans-serif;color:#cfd2ff}
+.cta{position:absolute;left:64px;right:64px;bottom:50px;height:92px;border-radius:24px;background:#fff;color:#151955;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 30px}
+.cta b{font:700 25px Hind,Inter,sans-serif}
+.cta span{font:700 27px Hind,Inter,sans-serif;color:#fff;background:#e8590c;padding:13px 28px;border-radius:16px}
+</style></head><body>
+<div class="top"><div class="brand"><img src="assets/logo-mark.svg"><span><b>cloud</b>commerce</span></div><div class="pill">🎨 ভেরিয়েন্ট</div></div>
+<h1>এক প্রোডাক্ট, অনেক অপশন—<br><span>প্রতিটার আলাদা দাম ও স্টক</span></h1>
+<div class="sub">সাইজ, কালার, ক্যাপাসিটি… কাস্টমার নিজেই বেছে নেবে।</div>
+<div class="card">
+ <h3>কটন পাঞ্জাবি</h3>
+ <div class="lab">রং</div>
+ <div class="chips"><div class="sw on" style="background:#1f2a5a"></div><div class="sw" style="background:#f4efe4"></div><div class="sw" style="background:#8b1e2d"></div></div>
+ <div class="lab">সাইজ</div>
+ <div class="chips"><div class="c">M</div><div class="c on">L</div><div class="c">XL</div><div class="c off">XXL</div></div>
+ <div class="price"><b>নেভি · L</b><i>স্টকে আছে</i></div>
+</div>
+<div class="list">
+ <div class="it"><div class="ic">💰</div><div><b>আলাদা দাম</b><p>বড় সাইজের দাম বেশি রাখুন</p></div></div>
+ <div class="it"><div class="ic">📦</div><div><b>আলাদা স্টক</b><p>শেষ হলে সেটা কেনা যাবে না</p></div></div>
+ <div class="it"><div class="ic">🖼️</div><div><b>আলাদা ছবি</b><p>প্রতিটা অপশনের নিজের ছবি</p></div></div>
+ <div class="it"><div class="ic">🏷️</div><div><b>আলাদা SKU</b><p>গুদামে খুঁজে পাওয়া সহজ</p></div></div>
+</div>
+<div class="cta"><b>আর "কোন সাইজ আছে?" প্রশ্ন নয়</b><span>ইনবক্স করুন</span></div>
+</body></html>
