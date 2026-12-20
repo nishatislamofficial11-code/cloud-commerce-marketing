@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Hind;font-weight:400;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2)}
+@font-face{font-family:Hind;font-weight:600;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-600-normal.woff2)}
+@font-face{font-family:Hind;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2)}
+@font-face{font-family:NotoB;font-weight:900;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-900-normal.woff2)}
+@font-face{font-family:NotoB;font-weight:700;src:url(file:///tmp/claude-0/-home-user/be9bdd1d-aeee-5ead-a3a0-f94a0f122834/scratchpad/fonts/node_modules/@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-700-normal.woff2)}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0c0f2e;font-family:Hind,Inter,system-ui,sans-serif;color:#fff;position:relative}
+.a{position:absolute}.full{left:0;top:0;width:1080px;height:1920px}
+#bgL{background:radial-gradient(900px 700px at 20% 10%,#dfe3ff,transparent 70%),radial-gradient(800px 700px at 90% 90%,#ffe6d3,transparent 70%),#f6f7ff}
+#bgD{background:radial-gradient(1000px 900px at 50% 0%,#3a3fd4aa,transparent 70%),radial-gradient(900px 800px at 50% 105%,#ff8a3d40,transparent 70%),#0c0f2e;opacity:0}
+.blob{border-radius:50%;filter:blur(70px)}
+#dots{background-image:radial-gradient(#7b83ff30 2px,transparent 2.2px);background-size:34px 34px;opacity:0}
+#flash{background:#fff;opacity:0}
+#vig{background:radial-gradient(900px 1500px at 50% 50%,transparent 60%,#0006 100%);opacity:0}
+#cam{transform-origin:540px 960px}
+.ctr{left:0;width:1080px;text-align:center}
+.g{background:linear-gradient(90deg,#ff8a3d,#ff5f6d);-webkit-background-clip:text;color:transparent}
+.gi{background:linear-gradient(90deg,#3a3fd4,#7b5cff);-webkit-background-clip:text;color:transparent}
+/* A */
+.hw{font:900 168px/1.1 NotoB,Hind,Inter,sans-serif;color:#14184f;white-space:nowrap}
+/* B */
+#bT{top:170px;font:900 92px/1.2 NotoB,Hind,Inter,sans-serif;color:#14184f}
+#bP{left:150px;top:470px;width:780px;height:860px;background:#fff;border-radius:56px;box-shadow:0 50px 120px #1b1f6e33;overflow:hidden;color:#14184f}
+#bP .hd{height:118px;display:flex;align-items:center;gap:22px;padding:0 40px;border-bottom:2px solid #eef0f8;font:700 40px Hind,Inter,sans-serif}
+#bP .hd img{width:58px;height:58px}
+#badge{margin-left:auto;background:#ef4444;color:#fff;font:700 34px Inter,Hind,sans-serif;padding:6px 20px;border-radius:999px}
+.qb{left:40px;padding:22px 32px;border-radius:34px;border-bottom-left-radius:8px;background:#eef0f8;font:600 44px Hind,Inter,sans-serif;white-space:nowrap}
+.qb small{display:block;font:500 26px Hind,Inter,sans-serif;color:#8a8fb0;margin-bottom:2px}
+.stamp{padding:22px 40px;border-radius:26px;background:#ef4444;color:#fff;font:700 54px Hind,Inter,sans-serif;white-space:nowrap;box-shadow:0 30px 60px #ef444455;border:6px solid #fff}
+/* C */
+#cLogo{left:420px;top:560px;width:240px;height:240px;border-radius:60px;box-shadow:0 30px 80px #3a3fd4aa}
+#cWord{top:850px;font:400 118px Inter,system-ui,sans-serif;letter-spacing:-3px}
+#cWord b{font-weight:800}
+#cTag{top:1030px;font:600 56px Hind,Inter,sans-serif;color:#cfd2ff}
+.pl{display:flex;align-items:center;gap:16px;padding:18px 32px 18px 20px;border-radius:999px;background:#ffffff12;border:2px solid #ffffff2a;font:700 44px Inter,Hind,sans-serif;white-space:nowrap}
+.pl img{width:62px;height:62px;border-radius:16px}
+/* D */
+.lab{left:60px;width:960px;top:128px;text-align:center}
+.lab .n{display:inline-block;font:700 32px Inter,sans-serif;color:#ffb27a;background:#ff8a3d22;border:2px solid #ff8a3d77;padding:6px 22px;border-radius:999px;margin-bottom:18px}
+.lab h2{font:900 80px/1.18 NotoB,Hind,Inter,sans-serif;white-space:nowrap}
+.lab p{margin-top:10px;font:500 40px/1.35 Hind,Inter,sans-serif;color:#cfd2ff;white-space:nowrap}
+#ph{left:205px;top:520px;width:670px;height:1340px;border-radius:84px;background:#05071a;border:14px solid #20265e;box-shadow:0 60px 140px #000c,0 0 0 3px #3a3fd455}
+#scr{left:0;top:0;width:642px;height:1312px;border-radius:70px;overflow:hidden;background:#fff}
+#notch{left:221px;top:16px;width:200px;height:44px;border-radius:24px;background:#05071a;z-index:9}
+#track{left:0;top:0;height:1312px;width:3852px}
+.sc{position:absolute;top:0;width:642px;height:1312px;background:#f6f7fc;color:#14184f;overflow:hidden}
+.sh{height:170px;padding:84px 34px 0;display:flex;align-items:center;gap:16px;font:700 36px Hind,Inter,sans-serif;background:#fff;border-bottom:2px solid #eceef6}
+.sh img{width:52px;height:52px;border-radius:14px}
+.sh em{margin-left:auto;font:600 24px Hind,Inter,sans-serif;font-style:normal;color:#16a34a;background:#dcfce7;padding:6px 16px;border-radius:999px}
+/* shop */
+.hero{margin:26px 26px 0;height:230px;border-radius:30px;background:linear-gradient(120deg,#3a3fd4,#7b5cff);color:#fff;padding:34px;font:700 44px/1.2 Hind,Inter,sans-serif;position:relative;overflow:hidden}
+.hero span{display:inline-block;margin-top:22px;font:700 26px Hind,Inter,sans-serif;background:#ff8a3d;padding:10px 24px;border-radius:999px}
+.hero i{position:absolute;right:-40px;top:-40px;width:220px;height:220px;border-radius:50%;background:#ffffff22}
+.pg{left:26px;width:282px;height:400px;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 12px 30px #1b1f6e14}
+.pg img{width:100%;height:230px;object-fit:cover;display:block}
+.pg b{display:block;font:600 25px Hind,Inter,sans-serif;padding:12px 16px 0;white-space:nowrap}
+.pg s{display:block;text-decoration:none;font:700 30px Hind,Inter,sans-serif;color:#3a3fd4;padding:2px 16px}
+.pg u{display:block;text-decoration:none;margin:8px 16px;text-align:center;font:700 24px Hind,Inter,sans-serif;color:#fff;background:#ff8a3d;border-radius:14px;padding:8px}
+#toast{left:26px;top:96px;width:590px;padding:22px 26px;border-radius:26px;background:#14184f;color:#fff;font:700 32px Hind,Inter,sans-serif;display:flex;gap:16px;align-items:center;box-shadow:0 20px 40px #0005;opacity:0;z-index:5}
+#toast i{font-style:normal;font-size:40px}
+/* chat */
+.cb{max-width:500px;padding:20px 26px;border-radius:30px;font:500 32px/1.4 Hind,Inter,sans-serif}
+.cu{right:26px;background:#3a3fd4;color:#fff;border-bottom-right-radius:8px}
+.ca{left:26px;background:#fff;color:#14184f;border-bottom-left-radius:8px;box-shadow:0 10px 24px #1b1f6e14}
+.ca img{width:100%;height:250px;object-fit:cover;border-radius:20px;margin-bottom:12px;display:block}
+.dots3{display:inline-flex;gap:10px}.dots3 i{width:14px;height:14px;border-radius:50%;background:#9aa0c8;display:block}
+/* courier */
+.cd{left:26px;width:590px;background:#fff;border-radius:30px;padding:28px;box-shadow:0 12px 30px #1b1f6e14}
+.cd h4{font:700 34px Hind,Inter,sans-serif}
+.cd p{font:500 26px Hind,Inter,sans-serif;color:#6b7090;margin-top:4px}
+.ct{width:176px;height:120px;border-radius:22px;background:#fff;border:3px solid #eceef6;display:flex;align-items:center;justify-content:center}
+.ct img{max-width:78%;max-height:60%;object-fit:contain}
+.ok{color:#16a34a}
+.trk{height:16px;border-radius:8px;background:#eceef6;overflow:hidden}.trk i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#4ade80);width:0}
+/* pay */
+.pr{left:26px;width:590px;height:116px;background:#fff;border-radius:26px;border:3px solid #eceef6;display:flex;align-items:center;gap:22px;padding:0 26px;font:700 34px Hind,Inter,sans-serif}
+.pr img{width:120px;height:56px;object-fit:contain}
+.pr em{margin-left:auto;width:34px;height:34px;border-radius:50%;border:4px solid #cfd2e6}
+#okc{left:171px;top:600px;width:300px;height:300px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font:900 170px Inter,sans-serif;color:#fff;box-shadow:0 0 0 30px #16a34a22,0 30px 80px #16a34a66}
+/* fraud */
+#gauge{left:146px;top:420px;width:350px;height:350px;border-radius:50%}
+#gauge div{position:absolute;left:34px;top:34px;width:282px;height:282px;border-radius:50%;background:#f6f7fc;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 52px NotoB,Hind,sans-serif;color:#16a34a}
+#gauge small{font:600 26px Hind,Inter,sans-serif;color:#6b7090}
+/* report */
+.bar{bottom:0;width:62px;border-radius:14px 14px 4px 4px;background:linear-gradient(#7b5cff,#3a3fd4)}
+/* E */
+#e30{top:470px;font:900 250px/1 NotoB,Hind,Inter,sans-serif}
+#eS{top:760px;font:700 84px NotoB,Hind,Inter,sans-serif}
+.ec{left:190px;width:700px;padding:26px 34px;border-radius:30px;background:#ffffff10;border:2px solid #ffffff26;font:700 48px Hind,Inter,sans-serif;display:flex;gap:22px;align-items:center;white-space:nowrap}
+.ec i{font-style:normal;width:62px;height:62px;border-radius:50%;background:#16a34a;display:flex;align-items:center;justify-content:center;font:900 36px Inter,sans-serif}
+#cta{left:140px;top:1440px;width:800px;height:170px;border-radius:44px;background:linear-gradient(90deg,#ff8a3d,#ff5f6d);display:flex;align-items:center;justify-content:center;gap:20px;font:700 72px Hind,Inter,sans-serif;box-shadow:0 30px 80px #ff8a3d66}
+#eB{top:1700px;display:flex;justify-content:center;align-items:center;gap:18px;font:400 52px Inter,sans-serif}
+#eB b{font-weight:800}#eB img{width:76px;height:76px;border-radius:20px}
+</style></head><body>
+<div id="bgL" class="a full"></div><div id="bgD" class="a full"></div>
+<div id="b1" class="a blob" style="width:520px;height:520px;background:#7b83ff55"></div>
+<div id="b2" class="a blob" style="width:460px;height:460px;background:#ff8a3d44"></div>
+<div id="dots" class="a full"></div>
+<div id="cam" class="a full">
+ <!-- A: hook -->
+ <div id="sA" class="a full">
+  <div id="w0" class="a ctr hw" style="top:620px">অনলাইনে</div>
+  <div id="w1" class="a ctr hw" style="top:810px">বিক্রি</div>
+  <div id="w2" class="a ctr hw" style="top:1000px"><span class="gi">করেন?</span></div>
+ </div>
+ <!-- B: problem -->
+ <div id="sB" class="a full" style="opacity:0">
+  <div id="bT" class="a ctr">প্রতিদিন একই <span class="g">ঝামেলা?</span></div>
+  <div id="bP" class="a"><div class="hd"><img src="img/messenger.svg">ইনবক্স<span id="badge">১২</span></div>
+   <div id="q0" class="a qb" style="top:160px"><small>সাকিব</small>দাম কত?</div>
+   <div id="q1" class="a qb" style="top:330px"><small>মিম</small>ডেলিভারি চার্জ কত?</div>
+   <div id="q2" class="a qb" style="top:500px"><small>রাফি</small>ভাই দাম কত? 🙏</div>
+   <div id="q3" class="a qb" style="top:670px"><small>নুসরাত</small>স্টকে আছে?</div>
+  </div>
+  <div id="k0" class="a stamp" style="left:90px;top:1360px">ফেক অর্ডার 😩</div>
+  <div id="k1" class="a stamp" style="left:250px;top:1560px">কুরিয়ার বুকিং হাতে হাতে 😓</div>
+ </div>
+ <!-- C: logo -->
+ <div id="sC" class="a full" style="opacity:0">
+  <img id="cLogo" class="a" src="img/cc-logo.svg">
+  <div id="cWord" class="a ctr"><b>cloud</b>commerce</div>
+  <div id="cTag" class="a ctr">পুরো অনলাইন ব্যবসা, এক জায়গায়</div>
+  <div id="pl0" class="a pl" style="left:90px;top:1200px"><img src="img/cc-logo.svg">Commerce</div>
+  <div id="pl1" class="a pl" style="left:590px;top:1200px"><img src="img/pay-logo.svg">Pay</div>
+  <div id="pl2" class="a pl" style="left:330px;top:1340px"><img src="img/chat-logo.svg">AI Chat</div>
+ </div>
+ <!-- D: reel -->
+ <div id="sD" class="a full" style="opacity:0">
+  <div id="L0" class="a lab"><div class="n">০১ / ০৬</div><h2>নিজের ব্র্যান্ডের <span class="g">ওয়েবসাইট</span></h2><p>পেজের পাশাপাশি নিজের দোকান</p></div>
+  <div id="L1" class="a lab"><div class="n">০২ / ০৬</div><h2><span class="g">AI চ্যাট</span> উত্তর দেয়</h2><p>২৪/৭, বাংলায়, ছবি সহ</p></div>
+  <div id="L2" class="a lab"><div class="n">০৩ / ০৬</div><h2>এক ক্লিকে <span class="g">কুরিয়ার</span></h2><p>বুকিং আর ট্র্যাকিং অটো</p></div>
+  <div id="L3" class="a lab"><div class="n">০৪ / ০৬</div><h2><span class="g">Cloud Pay</span></h2><p>নিজের নম্বরেই পেমেন্ট নিন</p></div>
+  <div id="L4" class="a lab"><div class="n">০৫ / ০৬</div><h2><span class="g">ফ্রড চেক</span> ও ব্ল্যাকলিস্ট</h2><p>অর্ডার কনফার্মের আগেই যাচাই</p></div>
+  <div id="L5" class="a lab"><div class="n">০৬ / ০৬</div><h2>বিক্রির <span class="g">রিপোর্ট</span></h2><p>সব হিসাব এক নজরে</p></div>
+  <div id="ph" class="a"><div id="scr" class="a"><div id="notch" class="a"></div><div id="track" class="a">
+   <!-- 1 shop -->
+   <div class="sc" style="left:0">
+    <div class="sh"><img src="img/cc-logo.svg">আপনার দোকান<em>🛒 ২</em></div>
+    <div class="hero">নতুন কালেকশন<br>এসে গেছে!<br><span>এখনই কিনুন</span><i></i></div>
+    <div id="g0" class="a pg" style="top:446px"><img src="img/p1.jpg"><b>পাওয়ার ব্যাংক</b><s>৳১,৮৫০</s><u>অর্ডার করুন</u></div>
+    <div id="g1" class="a pg" style="top:446px;left:334px"><img src="img/p2.jpg"><b>ফাস্ট চার্জার</b><s>৳১,২৫০</s><u>অর্ডার করুন</u></div>
+    <div id="g2" class="a pg" style="top:870px"><img src="img/p3.jpg"><b>ট্রাভেল পাওয়ার ব্যাংক</b><s>৳২,৪৫০</s><u>অর্ডার করুন</u></div>
+    <div id="g3" class="a pg" style="top:870px;left:334px"><img src="img/p4.jpg"><b>স্মার্ট গ্যাজেট</b><s>৳৯৯০</s><u>অর্ডার করুন</u></div>
+    <div id="toast" class="a"><i>🎉</i>নতুন অর্ডার এসেছে!</div>
+   </div>
+   <!-- 2 chat -->
+   <div class="sc" style="left:642px">
+    <div class="sh"><img src="img/chat-logo.svg">AI সহকারী<em>● অনলাইন</em></div>
+    <div id="h0" class="a cb cu" style="top:220px">ভাই, পাওয়ার ব্যাংকটার দাম কত?</div>
+    <div id="h1" class="a cb ca" style="top:400px"><img src="img/p1.jpg"><span id="h1t">দাম ৳১,৮৫০ টাকা। ক্যাশ অন ডেলিভারি আছে ✅</span></div>
+    <div id="h2" class="a cb cu" style="top:960px">অর্ডার করবো 👍</div>
+    <div id="h3" class="a cb ca" style="top:1100px">ঠিকানাটা দিন, অর্ডার নিচ্ছি 😊</div>
+   </div>
+   <!-- 3 courier -->
+   <div class="sc" style="left:1284px">
+    <div class="sh">📦 অর্ডার #১০২৪<em>নতুন</em></div>
+    <div class="a cd" style="top:200px;display:flex;gap:22px;align-items:center"><img src="img/p1.jpg" style="width:120px;height:120px;border-radius:18px;object-fit:cover"><div><h4>পাওয়ার ব্যাংক × ১</h4><p>রাকিব · ঢাকা · ক্যাশ অন ডেলিভারি</p></div></div>
+    <div class="a" style="left:26px;top:400px;font:700 30px Hind,Inter,sans-serif">কুরিয়ার বেছে নিন</div>
+    <div id="cr0" class="a ct" style="left:26px;top:460px"><img src="img/steadfast.svg"></div>
+    <div id="cr1" class="a ct" style="left:233px;top:460px"><img src="img/pathao.svg"></div>
+    <div id="cr2" class="a ct" style="left:440px;top:460px"><img src="img/carrybee.png"></div>
+    <div id="bk" class="a cd" style="top:640px;opacity:0"><h4 class="ok">✓ বুকিং সম্পন্ন</h4><p>ট্র্যাকিং কোড কাস্টমারকে SMS-এ গেছে</p></div>
+    <div id="tk" class="a cd" style="top:850px;opacity:0"><h4>ডেলিভারি স্ট্যাটাস</h4>
+     <div class="trk" style="margin-top:26px"><i id="tkf"></i></div>
+     <div style="display:flex;justify-content:space-between;margin-top:16px;font:600 26px Hind,Inter,sans-serif"><span id="ts0">পিকআপ</span><span id="ts1">পথে আছে</span><span id="ts2">ডেলিভারি</span></div></div>
+   </div>
+   <!-- 4 pay -->
+   <div class="sc" style="left:1926px">
+    <div class="sh"><img src="img/pay-logo.svg">Cloud Pay</div>
+    <div class="a ctr" style="width:642px;top:220px;font:600 30px Hind,Inter,sans-serif;color:#6b7090">মোট পরিশোধ</div>
+    <div class="a ctr" style="width:642px;top:262px;font:900 92px NotoB,Inter,sans-serif">৳১,৮৫০</div>
+    <div id="m0" class="a pr" style="top:440px"><img src="img/bkash.png">বিকাশ<em></em></div>
+    <div id="m1" class="a pr" style="top:580px"><img src="img/nagad.png">নগদ<em></em></div>
+    <div id="m2" class="a pr" style="top:720px"><img src="img/rocket.png">রকেট<em></em></div>
+    <div id="pz" class="a full" style="width:642px;height:1312px;background:#f6f7fcee;opacity:0">
+     <div id="okc" class="a">✓</div>
+     <div class="a ctr" style="width:642px;top:960px;font:900 64px NotoB,Hind,sans-serif;color:#16a34a">পেমেন্ট সফল</div>
+     <div class="a ctr" style="width:642px;top:1060px;font:500 30px Hind,Inter,sans-serif;color:#6b7090">অর্ডার নিজে থেকেই কনফার্ম</div>
+    </div>
+    <div id="conf" class="a full" style="width:642px;height:1312px"></div>
+   </div>
+   <!-- 5 fraud -->
+   <div class="sc" style="left:2568px">
+    <div class="sh">🛡️ ফ্রড চেক</div>
+    <div class="a cd" style="top:210px"><h4>কাস্টমার: 01XXX-XXXXXX</h4><p>কুরিয়ার রেকর্ড দেখা হচ্ছে…</p></div>
+    <div id="gauge" class="a"><div><span id="gv">যাচাই…</span><small>ঝুঁকি</small></div></div>
+    <div id="fr0" class="a cd" style="top:830px;opacity:0"><h4 class="ok">✓ নিরাপদ কাস্টমার</h4><p>নিশ্চিন্তে অর্ডার কনফার্ম করুন</p></div>
+    <div id="fr1" class="a cd" style="top:1010px;opacity:0;border:3px solid #fecaca"><h4 style="color:#dc2626">🚫 ব্ল্যাকলিস্ট</h4><p>ঝামেলার নম্বর থেকে অর্ডার আটকান</p></div>
+   </div>
+   <!-- 6 report -->
+   <div class="sc" style="left:3210px">
+    <div class="sh">📊 সেলস রিপোর্ট<em>আজ</em></div>
+    <div class="a" style="left:34px;top:220px;font:600 30px Hind,Inter,sans-serif;color:#6b7090">আজকের বিক্রি</div>
+    <div id="rv" class="a" style="left:34px;top:262px;font:900 96px NotoB,Inter,sans-serif">৳০</div>
+    <div class="a cd" style="top:440px;height:520px"><div id="bars" class="a" style="left:40px;top:60px;width:510px;height:400px"></div></div>
+    <div class="a" style="left:26px;top:1000px;display:flex;gap:20px">
+     <div class="cd" style="position:relative;left:0;width:285px"><p>অর্ডার</p><h4 style="font-size:52px">৩২</h4></div>
+     <div class="cd" style="position:relative;left:0;width:285px"><p>ডেলিভারি হয়েছে</p><h4 style="font-size:52px" class="ok">২৮</h4></div>
+    </div>
+   </div>
+  </div></div></div>
+ </div>
+ <!-- E: CTA -->
+ <div id="sE" class="a full" style="opacity:0">
+  <div id="e30" class="a ctr"><span class="g">৩০ দিন</span></div>
+  <div id="eS" class="a ctr">ফ্রি চালিয়ে দেখুন</div>
+  <div id="ec0" class="a ec" style="top:940px"><i>✓</i>নিজের ব্র্যান্ডের দোকান</div>
+  <div id="ec1" class="a ec" style="top:1080px"><i>✓</i>কোডিং লাগবে না</div>
+  <div id="ec2" class="a ec" style="top:1220px"><i>✓</i>মোবাইল থেকেই চালান</div>
+  <div id="cta" class="a">ইনবক্স করুন 💬</div>
+  <div id="eB" class="a ctr"><img src="img/cc-logo.svg"><span><b>cloud</b>commerce</span></div>
+ </div>
+</div>
+<div id="vig" class="a full"></div>
+<div id="flash" class="a full"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const R=(t,a,b)=>cl((t-a)/(b-a));
+const ss=x=>x*x*(3-2*x), sm=x=>x*x*x*(x*(x*6-15)+10);
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), ei=x=>x*x*x, ei4=x=>x*x*x*x;
+const L=(a,b,x)=>a+(b-a)*x;
+// deterministic noise for shake
+const nz=(t,s)=>Math.sin(t*61.3+s)*.5+Math.sin(t*137.1+s*2.1)*.3+Math.sin(t*23.7+s*3.7)*.2;
+// slam: lands exactly at t0 (big -> 1), elastic settle
+function slam(el,t,t0,from=1.8,d=.16,extra=''){const x=R(t,t0-d,t0);const y=R(t,t0,t0+.35);
+ const s=x<1?L(from,1,ei(x)*.0+sm(x)):1+.06*Math.sin(y*Math.PI*2.2)*(1-y);
+ el.style.opacity=ss(R(t,t0-d,t0-d*.4));el.style.transform=`${extra} scale(${s})`;el.style.filter=x<1?`blur(${(1-x)*14}px)`:'none';}
+// pop: starts at t0 (for sound pops)
+function pop(el,t,t0,d=.38,extra=''){const x=R(t,t0,t0+d);const e=x<1?1-Math.pow(1-x,3)*Math.cos(x*4.6):1;
+ el.style.opacity=ss(cl(x*3));el.style.transform=`${extra} scale(${.3+.7*e})`;el.style.filter=x<.4?`blur(${(1-x/.4)*8}px)`:'none';return x;}
+function bi(el,t,t0,d=.4,dx=0,dy=30,bl=14){const x=eo5(R(t,t0,t0+d));el.style.opacity=x;el.style.filter=x<1?`blur(${(1-x)*bl}px)`:'none';el.style.transform=`translate(${(1-x)*dx}px,${(1-x)*dy}px)`;return x;}
+const BN=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];const bn=n=>String(n).replace(/\d/g,d=>BN[d]);
+const money=n=>'৳'+bn(n.toLocaleString('en-IN'));
+// bars
+const bars=$('bars');const BH=[38,52,45,70,62,92];BH.forEach((h,i)=>{const b=document.createElement('div');b.className='a bar';b.style.left=(i*86+10)+'px';bars.appendChild(b);});
+// confetti
+const conf=$('conf');const CF=[];for(let i=0;i<26;i++){const d=document.createElement('div');d.className='a';const c=['#ff8a3d','#3a3fd4','#16a34a','#f43f5e','#facc15'][i%5];
+ d.style.cssText=`width:${14+i%3*6}px;height:${10+i%4*5}px;background:${c};border-radius:3px;left:321px;top:750px;opacity:0`;conf.appendChild(d);
+ const a=(i/26)*Math.PI*2+.3*Math.sin(i*7);CF.push([d,Math.cos(a)*(260+90*(i%3)),Math.sin(a)*(260+90*(i%4))-120,i*47%360]);}
+const BEATS=[];for(let b=6;b<22;b+=.5)BEATS.push(b);
+const IMP=[[2,.6],[6,1],[20,1],[22,.7]];
+window.render=function(t){
+ // ===== background =====
+ const dark=sm(R(t,5.4,6.0));
+ $('bgL').style.opacity=1-dark;$('bgD').style.opacity=dark;$('dots').style.opacity=dark*.9;$('vig').style.opacity=dark;
+ $('b1').style.left=(L(-120,560,.5+.5*Math.sin(t*.45)))+'px';$('b1').style.top=(L(80,1200,.5+.5*Math.sin(t*.31+1)))+'px';
+ $('b2').style.left=(L(500,-60,.5+.5*Math.sin(t*.38+2)))+'px';$('b2').style.top=(L(1300,200,.5+.5*Math.sin(t*.27+.5)))+'px';
+ // ===== camera: impacts shake, beat punch =====
+ let sh=0;IMP.forEach(([a,g])=>{if(t>=a&&t<a+.5)sh=Math.max(sh,g*Math.exp(-(t-a)*9));});
+ let br=0;if(t>=5.0&&t<6)sh=Math.max(sh,.12+.5*ei(R(t,5.0,6.0)));
+ let pu=0;BEATS.forEach(b=>{if(t>=b&&t<b+.4)pu=Math.max(pu,Math.exp(-(t-b)*10));});
+ const inDrop=(t>=6&&t<19)||(t>=20&&t<22);
+ let cs=1+(inDrop?.014*pu:0),cx=nz(t,1)*26*sh,cy=nz(t,2)*26*sh,cr=nz(t,3)*1.2*sh;
+ $('cam').style.transform=`translate(${cx}px,${cy}px) scale(${cs}) rotate(${cr}deg)`;
+ // ===== A: hook (words land on ticks 0/0.5/1.0, then riser pulls in) =====
+ const vA=1-R(t,1.97,2.0);$('sA').style.opacity=vA;
+ if(vA>0){[0,.5,1.0].forEach((c,i)=>{const el=$('w'+i);if(c===0){const x=R(t,0,.22);el.style.opacity=ss(cl(x*2));el.style.transform=`scale(${L(1.5,1,eo5(x))})`;el.style.filter=x<1?`blur(${(1-x)*14}px)`:'none';}else slam(el,t,c,1.7,.14);});
+  const z=ei4(R(t,1.0,2.0));$('sA').style.transform=`scale(${1+z*3.2})`;$('sA').style.filter=z>.02?`blur(${z*18}px)`:'none';}
+ // ===== B: problem =====
+ const vB=R(t,1.99,2.0)*(1-R(t,5.85,6.0));$('sB').style.opacity=vB;
+ if(vB>0){
+  const x=eo5(R(t,2.0,2.35));$('bT').style.transform=`translateY(${(1-x)*-60}px)`;$('bT').style.opacity=x;
+  const px=eo5(R(t,2.0,2.4));$('bP').style.transform=`translateY(${(1-px)*500}px) rotate(${(1-px)*6}deg)`;
+  [2.0,2.5,3.0,3.5].forEach((c,i)=>pop($('q'+i),t,c,.36));
+  const n=Math.floor(12+R(t,2.0,4.0)*87);$('badge').textContent=t>=4.0?'৯৯+':bn(n);
+  slam($('k0'),t,4.0,2.2,.14,'rotate(-6deg)');slam($('k1'),t,4.5,2.2,.14,'rotate(4deg)');
+  // break 5-6: spiral away into the drop
+  const z=ei(R(t,5.0,6.0));$('sB').style.transform=`scale(${1-z*.55}) rotate(${-z*14}deg)`;$('sB').style.filter=z>.05?`blur(${z*16}px)`:'none';}
+ // ===== C: logo (6-8) =====
+ const vC=R(t,5.99,6.0)*(1-R(t,7.85,8.0));$('sC').style.opacity=vC;
+ if(vC>0){
+  const lx=R(t,6.0,6.45);const le=lx<1?1-Math.pow(1-lx,3)*Math.cos(lx*5):1;
+  $('cLogo').style.transform=`scale(${.2+.8*le}) rotate(${(1-eo5(lx))*-90}deg)`;$('cLogo').style.opacity=ss(cl(lx*4));
+  bi($('cWord'),t,6.08,.42,0,40);bi($('cTag'),t,6.25,.4,0,30);
+  [6.5,7.0,7.5].forEach((c,i)=>pop($('pl'+i),t,c-.02,.36));
+  const up=ei(R(t,7.62,8.0));$('sC').style.transform=`translateY(${-up*900}px) scale(${1-up*.3})`;$('sC').style.filter=up>.05?`blur(${up*14}px)`:'none';}
+ // ===== D: feature reel (8-20) =====
+ const vD=R(t,7.62,7.7)*(1-R(t,19.92,20.0));$('sD').style.opacity=vD;
+ if(vD>0){
+  const B=[8,10,12,14,16,18];
+  // phone entry + exit
+  const en=sm(R(t,7.62,8.0));const ex=ei4(R(t,19.0,20.0));
+  let pos=0,tilt=0;B.slice(1).forEach((b,k)=>{const p=R(t,b-.38,b);pos+=sm(p);tilt+=Math.sin(Math.PI*p)*(k%2?-1:1);});
+  $('ph').style.transform=`perspective(1600px) translateY(${(1-en)*1400}px) rotateX(${(1-en)*30}deg) rotateY(${tilt*10}deg) scale(${1+ex*2.6})`;
+  $('ph').style.filter=ex>.03?`blur(${ex*10}px)`:'none';
+  $('track').style.transform=`translateX(${-pos*642}px)`;
+  // labels: in during whoosh before bar, out during next whoosh
+  B.forEach((b,i)=>{const el=$('L'+i);const dir=i%2?-1:1;const a=sm(R(t,b-.38,b)),o=i<5?sm(R(t,B[i+1]-.38,B[i+1])):ei(R(t,19.2,19.7));
+   el.style.opacity=a*(1-o);el.style.transform=`translateX(${(1-a)*160*dir-o*160*dir}px)`;el.style.filter=(a<1||o>0)?`blur(${((1-a)+o)*12}px)`:'none';});
+  // 1 shop
+  [8.25,8.5,8.75,9.0].forEach((c,i)=>pop($('g'+i),t,c,.36));
+  const tt=R(t,9.5,9.8);$('toast').style.opacity=ss(cl(tt*3));$('toast').style.transform=`translateY(${(1-eo5(tt))*-80}px)`;
+  // 2 chat
+  pop($('h0'),t,10.5,.34,'');
+  if(t<11.0){$('h1t').innerHTML='<span class="dots3">'+[0,1,2].map(i=>`<i style="opacity:${.3+.7*Math.abs(Math.sin(t*7+i))}"></i>`).join('')+'</span>';$('h1').querySelector('img').style.display='none';}
+  else{$('h1t').textContent='দাম ৳১,৮৫০ টাকা। ক্যাশ অন ডেলিভারি আছে ✅';$('h1').querySelector('img').style.display='block';}
+  pop($('h1'),t,10.7,.3);if(t>=11.0){const y=R(t,11.0,11.3);$('h1').style.transform=`scale(${1+.05*Math.sin(y*Math.PI)})`;}
+  pop($('h2'),t,11.5,.34);pop($('h3'),t,11.75,.34);
+  // 3 courier
+  [12.05,12.15,12.25].forEach((c,i)=>pop($('cr'+i),t,c,.34));
+  const sel=t>=12.5;$('cr0').style.borderColor=sel?'#3a3fd4':'#eceef6';$('cr0').style.boxShadow=sel?`0 0 0 ${8*Math.max(0,1-R(t,12.5,12.9))+4}px #3a3fd433`:'none';
+  if(t>=12.5){const y=R(t,12.5,12.8);$('cr0').style.transform=`scale(${1+.1*Math.sin(y*Math.PI)})`;}
+  pop($('bk'),t,13.0,.34);bi($('tk'),t,13.1,.35,0,40);
+  const tk=sm(R(t,13.2,13.9));$('tkf').style.width=(tk*100)+'%';
+  ['ts0','ts1','ts2'].forEach((s,i)=>$(s).style.color=tk>=i*.48?'#16a34a':'#9aa0c8');
+  // 4 pay
+  [14.1,14.2,14.3].forEach((c,i)=>bi($('m'+i),t,c,.32,80,0,8));
+  const ps=t>=14.5;$('m0').style.borderColor=ps?'#e2136e':'#eceef6';$('m0').querySelector('em').style.cssText=ps?'border:11px solid #e2136e':'';
+  if(ps){const y=R(t,14.5,14.75);$('m0').style.transform=`scale(${1+.05*Math.sin(y*Math.PI)})`;}
+  const pz=R(t,14.92,15.0);$('pz').style.opacity=pz;
+  const ok=R(t,15.0,15.4);const oe=ok<1?1-Math.pow(1-ok,3)*Math.cos(ok*5):1;$('okc').style.transform=`scale(${t<15?0:.2+.8*oe})`;
+  CF.forEach(([d,dx,dy,r])=>{const x=R(t,15.0,15.9);d.style.opacity=x>0&&x<1?1-x*x:0;d.style.transform=`translate(${dx*eo(x)}px,${dy*eo(x)+300*x*x}px) rotate(${r+x*400}deg)`;});
+  // 5 fraud
+  const gv=sm(R(t,16.0,16.5));$('gauge').style.background=`conic-gradient(#16a34a ${gv*300}deg,#e5e7f0 0)`;
+  $('gv').textContent=t<16.5?'যাচাই…':'কম';
+  pop($('fr0'),t,16.5,.34);pop($('fr1'),t,17.0,.34);
+  if(t>=17.0){const y=R(t,17.0,17.3);}
+  // 6 report
+  const rv=Math.round(sm(R(t,18.0,18.9))*48600/10)*10;$('rv').textContent=money(rv);
+  [...bars.children].forEach((b,i)=>{const x=R(t,18.25+i*.125,18.25+i*.125+.3);const e=x<1?1-Math.pow(1-x,3)*Math.cos(x*4.6):1;b.style.height=(BH[i]*4*(x>0?e:0))+'px';});
+ }
+ // ===== E: CTA (20-24) =====
+ const vE=R(t,19.99,20.0);$('sE').style.opacity=vE;
+ if(vE>0){
+  const x=R(t,20.0,20.4);const e=x<1?1-Math.pow(1-x,3)*Math.cos(x*5):1;$('e30').style.transform=`scale(${L(2.4,1,1)*(.35+.65*e)})`;$('e30').style.opacity=ss(cl(x*4));
+  bi($('eS'),t,20.2,.4,0,40);
+  [20.5,21.0,21.5].forEach((c,i)=>{const el=$('ec'+i);const y=eo5(R(t,c,c+.35));el.style.opacity=ss(R(t,c,c+.12));el.style.transform=`translateX(${(1-y)*(i%2?-200:200)}px)`;el.style.filter=y<1?`blur(${(1-y)*10}px)`:'none';
+   el.querySelector('i').style.transform=`scale(${t<c+.1?0:1-Math.pow(1-R(t,c+.1,c+.4),3)*Math.cos(R(t,c+.1,c+.4)*4.6)})`;});
+  slam($('cta'),t,22.0,2.0,.16);if(t>22.0){const k=(t-22)%0.5;$('cta').style.transform=`scale(${1+.035*Math.exp(-k*8)})`;}
+  bi($('eB'),t,22.1,.45,0,30);
+  $('sE').style.transform=`scale(${1+.03*R(t,22,24)})`;
+ }
+ // ===== flash on the big impacts =====
+ let fl=0;[[2,.35],[6,.95],[20,.85]].forEach(([a,g])=>{fl=Math.max(fl,ei(R(t,a-.12,a))*g*(t<a?1:0),t>=a?(1-eo(R(t,a,a+.32)))*g:0);});
+ $('flash').style.opacity=fl;
+};
+document.fonts.ready.then(()=>window.render(0));
+</script></body></html>

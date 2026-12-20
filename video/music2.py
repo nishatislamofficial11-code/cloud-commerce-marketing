@@ -1,0 +1,167 @@
+# Original music for promo v2 (120 BPM, A minor, 24 s). All synthesized, no samples.
+import numpy as np, wave, sys
+SR = 44100; D = 24.0; N = int(SR * D)
+L = np.zeros(N); R = np.zeros(N)
+rng = np.random.default_rng(11)
+BEAT = 0.5; BAR = 2.0
+def f(m): return 440 * 2 ** ((m - 69) / 12)
+def add(s, t0, pan=0.0, g=1.0):
+    i = int(t0 * SR)
+    if i < 0: s = s[-i:]; i = 0
+    n = min(len(s), N - i)
+    if n <= 0: return
+    L[i:i+n] += s[:n] * g * (1 - pan); R[i:i+n] += s[:n] * g * (1 + pan)
+def T(d): return np.arange(int(d * SR)) / SR
+def onepole(x, a):
+    y = np.empty_like(x); s = 0.0
+    for i in range(len(x)):
+        s += a[i] * (x[i] - s) if hasattr(a, '__len__') else a * (x[i] - s); y[i] = s
+    return y
+def saw(fr, t, h=18):
+    o = np.zeros_like(t)
+    for k in range(1, h + 1):
+        if fr * k > 9000: break
+        o += np.sin(2 * np.pi * fr * k * t) / k
+    return o
+
+chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
+roots = [45, 41, 48, 43]
+def bar_of(t): return int(t // BAR) % 4
+
+# ---------- drums ----------
+def kick(t0, g=1.0):
+    t = T(0.45); fr = 45 + 110 * np.exp(-t * 28)
+    ph = 2 * np.pi * np.cumsum(fr) / SR
+    s = np.sin(ph) * np.exp(-t * 7.5) + 0.25 * rng.standard_normal(len(t)) * np.exp(-t * 180)
+    add(np.tanh(s * 1.6) * 0.42, t0, g=g)
+def clap(t0, g=1.0):
+    t = T(0.3); x = rng.standard_normal(len(t)); x = np.diff(x, prepend=0)
+    e = np.exp(-t * 22) * (1 + 0.6 * ((t % 0.012) < 0.004) * (t < 0.035))
+    add(x * e * 0.16, t0, -0.1, g); add(x * e * 0.16, t0 + 0.006, 0.1, g)
+def hat(t0, g=1.0, open_=False):
+    t = T(0.25 if open_ else 0.07); x = np.diff(np.diff(rng.standard_normal(len(t) + 2)))
+    add(x * np.exp(-t * (14 if open_ else 70)) * 0.03, t0, 0.25, g)
+def crash(t0, g=1.0):
+    t = T(2.2); x = np.diff(rng.standard_normal(len(t) + 1))
+    add(x * np.exp(-t * 2.3) * 0.07, t0, -0.2, g); add(np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t * 2.1) * 0.07, t0, 0.2, g)
+
+# ---------- fx ----------
+def riser(t0, d, g=1.0):
+    t = T(d); x = rng.standard_normal(len(t)); p = t / d
+    a = 0.01 + 0.5 * p ** 2
+    y = onepole(x, a); y = y - onepole(y, 0.02)
+    tone = np.sin(2 * np.pi * np.cumsum(200 + 900 * p ** 2) / SR) * 0.15
+    e = p ** 1.6
+    add((y * 0.35 + tone) * e * 0.5, t0, -0.15, g); add((y * 0.35 + tone) * e * 0.5, t0, 0.15, g)
+def whoosh(t0, d=0.38, g=1.0, dirn=1):
+    t = T(d); x = rng.standard_normal(len(t)); p = t / d
+    a = 0.03 + 0.35 * np.sin(np.pi * p) ** 2
+    y = onepole(x, a); e = np.sin(np.pi * p ** 0.7) ** 2
+    pan = dirn * (p * 1.6 - 0.8)
+    s = y * e * 0.42 * g; i = int(t0 * SR); n = min(len(s), N - i)
+    L[i:i+n] += s[:n] * (1 - pan[:n]); R[i:i+n] += s[:n] * (1 + pan[:n])
+def impact(t0, g=1.0):
+    t = T(1.6); boom = np.sin(2 * np.pi * np.cumsum(38 + 70 * np.exp(-t * 9)) / SR) * np.exp(-t * 2.6)
+    add(np.tanh(boom * 1.5) * 0.5, t0, g=g); crash(t0, g * 0.9)
+    t2 = T(0.12); add(rng.standard_normal(len(t2)) * np.exp(-t2 * 40) * 0.2, t0, g=g)
+def pop(t0, m=84, g=1.0):
+    t = T(0.18); fr = f(m) * (1 + 0.5 * np.exp(-t * 60))
+    add(np.sin(2 * np.pi * np.cumsum(fr) / SR) * np.exp(-t * 30) * 0.10, t0, 0.1, g)
+def tick(t0, g=1.0):
+    t = T(0.03); add(np.diff(rng.standard_normal(len(t) + 1)) * np.exp(-t * 200) * 0.12, t0, 0, g)
+
+# ---------- music ----------
+def pad(t0, d, ch, g=1.0, bright=0.4):
+    t = T(d + 0.6); s = np.zeros_like(t)
+    for m in ch + [ch[0] - 12]:
+        for det in (-0.08, 0, 0.08):
+            s += saw(f(m + det), t, h=int(3 + 10 * bright))
+    e = np.minimum(1, t / 0.25) * np.minimum(1, np.maximum(0, (d + 0.6 - t) / 0.6))
+    add(s * e * 0.028, t0, -0.2, g); add(np.roll(s, 300) * e * 0.028, t0, 0.2, g)
+def stab(t0, ch, g=1.0, d=0.32):
+    t = T(d); s = np.zeros_like(t)
+    for m in ch:
+        for det in (-0.12, -0.05, 0.05, 0.12):
+            s += saw(f(m + 12 + det), t, 14)
+    add(s * np.exp(-t * 6) * 0.075, t0, -0.15, g); add(np.roll(s, 220) * np.exp(-t * 6) * 0.075, t0, 0.15, g)
+def bass(t0, m, d, g=1.0):
+    t = T(d); s = saw(f(m - 12), t, 8) * 0.6 + 0.6 * np.sin(2 * np.pi * f(m - 24) * t)
+    e = np.minimum(1, t / 0.01) * np.exp(-t * 2.5)
+    add(s * e * 0.13, t0, g=g)
+def pluck(t0, m, g=1.0):
+    t = T(0.35); s = saw(f(m), t, 10) * np.exp(-t * 13)
+    add(s * 0.18, t0, 0.3 * np.sin(t0 * 3), g)
+
+# --- arrangement ---
+# intro 0-2: soft pad, plucks, word ticks, riser into 2.0
+pad(0, 2.0, chords[0], 0.8, 0.2)
+for i, m in enumerate([69, 72, 76, 72, 69, 72, 76, 79]):
+    pluck(i * 0.25, m, 0.7)
+for b in (0.0, 0.5, 1.0): tick(b, 1.2)
+riser(1.0, 1.0, 0.9)
+impact(2.0, 0.9)
+# groove 2-6 (problems), break 5-6
+for b in np.arange(2.0, 5.0, BEAT):
+    kick(b); hat(b + 0.25)
+    if int(round(b / BEAT)) % 2 == 1: clap(b)
+for b in np.arange(2.0, 6.0, BAR):
+    ch = chords[bar_of(b)]; pad(b, 2.0, ch, 1.0, 0.35)
+    for k in range(8):
+        bass(b + k * 0.25 * 2 + 0.25, roots[bar_of(b)] + 12, 0.24, 0.9)
+for i in range(16):  # snare roll build 5.0-6.0
+    clap(5.0 + i * 1.0 / 16, 0.25 + 0.75 * i / 15)
+riser(4.6, 1.4, 1.0)
+for t0 in (2.0, 2.5, 3.0, 3.5): pop(t0, 79 + 3 * int((t0 - 2) * 2))
+for t0 in (4.0, 4.5): pop(t0, 74, 1.3)
+# DROP 6-20 full groove
+impact(6.0, 1.2)
+for b in np.arange(6.0, 20.0, BEAT):
+    kick(b); hat(b + 0.25, 1.0, open_=True)
+    hat(b + 0.125, 0.5); hat(b + 0.375, 0.5)
+    if int(round(b / BEAT)) % 2 == 1: clap(b)
+for b in np.arange(6.0, 20.0, BAR):
+    ch = chords[bar_of(b)]
+    pad(b, 2.0, ch, 0.8, 0.5)
+    for k in range(8):
+        bass(b + k * 0.25, roots[bar_of(b)] + 12 + (12 if k in (3, 6) else 0), 0.22)
+    for k, off in enumerate((0, 0.75, 1.5)):
+        stab(b + off, ch, 0.9 if k else 1.1)
+    arp = ch + [ch[0] + 12]
+    for k in range(16):
+        pluck(b + k * 0.125, arp[(k * 3) % 4] + 12, 0.45)
+# transitions in the reel: whoosh into each bar, light hit on each bar
+for b in (8.0, 10.0, 12.0, 14.0, 16.0, 18.0):
+    whoosh(b - 0.38, 0.38, 1.0, 1 if int(b) % 4 == 0 else -1)
+    crash(b, 0.45)
+whoosh(7.62, 0.38, 0.6, 1)
+# feature-moment pops
+for t0 in (10.5, 11.0, 11.5): pop(t0, 81)
+for t0 in (12.5, 13.0): pop(t0, 76)
+pop(15.0, 88, 1.4); pop(15.08, 93, 1.0)
+for t0 in (16.5, 17.0): pop(t0, 72)
+for k in range(6): pop(18.25 + k * 0.125, 76 + k * 2, 0.8)
+# build 19-20
+for i in range(16): clap(19.0 + i / 16, 0.2 + 0.8 * i / 15)
+riser(18.8, 1.2, 1.0)
+# finale 20-24
+impact(20.0, 1.3)
+for b in np.arange(20.0, 22.0, BEAT):
+    kick(b); hat(b + 0.25, 1.0, open_=True)
+    if int(round(b / BEAT)) % 2 == 1: clap(b)
+for k, off in enumerate((0, 0.75, 1.5)): stab(20.0 + off, chords[0], 1.0)
+for k in range(8): bass(20.0 + k * 0.25, roots[0] + 12, 0.22)
+for t0 in (20.5, 21.0, 21.5): pop(t0, 84)
+impact(22.0, 1.0); kick(22.0, 1.2)
+pad(22.0, 1.6, chords[0], 1.2, 0.6); stab(22.0, chords[0], 1.4, 1.6)
+for i, m in enumerate([76, 79, 81, 84]): pluck(22.0 + i * 0.125, m, 0.6)
+
+# ---------- master ----------
+mx = np.stack([L, R], 1)
+fade = np.ones(N); fs = int(22.9 * SR); fade[fs:] = np.linspace(1, 0, N - fs) ** 2
+mx *= fade[:, None]
+mx /= np.max(np.abs(mx)) / 1.15
+mx = np.tanh(mx * 1.1) / np.tanh(1.1 * 1.15) * 0.92
+out = sys.argv[1] if len(sys.argv) > 1 else 'music2.wav'
+w = wave.open(out, 'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+w.writeframes((mx * 32767).astype('<i2').tobytes()); w.close()
+print('ok', out)
